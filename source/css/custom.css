@@ -471,6 +471,12 @@ html[lang] .code-block {
   color: var(--ink-soft) !important;
 }
 
+/* 运行时间等宽数字，避免每秒刷新时宽度抖动 */
+#runtimeshow {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* ================================================================
    文章正文 —— 衬线阅读排版
    ================================================================ */
