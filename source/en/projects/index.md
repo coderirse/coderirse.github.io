@@ -56,13 +56,13 @@ Campus network tools are for personal learning only and are not affiliated with 
 
 ---
 
-### Reps — Offline Quiz App
+### Reps — Timetable, Academics, Campus Network and Quizzes
 
-Personal project · Beta · Solo · Not open source
+Personal project · Maintained (1.0.6) · Solo · Not open source
 
-Turns a teacher-provided CSV question bank into an offline Android study app with four practice modes, a wrong-answer book and progress recovery.
+An Android campus tool that began as an offline quiz app: timetable with home-screen widgets, academic queries, USTB campus network usage, plus quiz banks with images, cloud backup and several practice modes. Campus features currently target USTB; not an official university app.
 
-[Read post](/en/2026/10/23/reps-offline-quiz/)
+[Read post](/en/2026/10/23/reps-offline-quiz/) · [APK](https://api.caeamer.com/downloads/reps/reps-1.0.6.apk)
 
 ---
 

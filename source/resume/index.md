@@ -35,7 +35,7 @@ aside: true
 - LingoFlow：ML Kit 端侧翻译 + LLM 流式翻译 + 词典查词
 - BaseConversion：进制联动、补码与 IEEE 754 位模式
 - Net-USTB：校园网一键登录、AES-256-GCM 凭据存储
-- Reps：题库 CSV 导入、四种练习模式、错题本与进度恢复
+- Reps：课表与桌面小组件、教务导入、校园网流量和离线刷题，支持图文题库、错题本与可选刷题云备份
 
 ### AI 与桌面工具
 

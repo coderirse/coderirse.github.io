@@ -35,7 +35,7 @@ aside: true
 - LingoFlow: on-device ML Kit translation + streaming LLM translation + dictionary lookup
 - BaseConversion: linked bases, two's complement and IEEE 754 bit patterns
 - Net-USTB: one-tap campus network login with AES-256-GCM credential storage
-- Reps: CSV question bank import, four practice modes, wrong-answer book and progress recovery
+- Reps: timetable and home-screen widgets, academic import, campus network usage and offline quizzes, with image banks, wrong-answer book and opt-in quiz cloud backup
 
 ### AI and Desktop Tools
 
