@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   let headerContentWidth, $nav
   let mobileSidebarOpen = false
+  let runtimeTimer
 
   const adjustMenu = init => {
     const getAllWidth = ele => Array.from(ele).reduce((width, i) => width + i.offsetWidth, 0)
@@ -783,11 +784,27 @@ document.addEventListener('DOMContentLoaded', () => {
    * 網頁運行時間
    */
   const addRuntime = () => {
-    const $runtimeCount = document.getElementById('runtimeshow')
-    if ($runtimeCount) {
-      const publishDate = $runtimeCount.getAttribute('data-publishDate')
-      $runtimeCount.textContent = `${btf.diffDate(publishDate)} ${GLOBAL_CONFIG.runtime}`
+    if (runtimeTimer) {
+      clearInterval(runtimeTimer)
+      runtimeTimer = null
     }
+    const $runtimeCount = document.getElementById('runtimeshow')
+    if (!$runtimeCount) return
+
+    const publishDate = $runtimeCount.getAttribute('data-publishDate')
+    const updateRuntime = () => {
+      const diffMs = Math.max(0, Date.now() - new Date(publishDate).getTime())
+      const totalSeconds = Math.floor(diffMs / 1000)
+      const days = Math.floor(totalSeconds / 86400)
+      const hours = Math.floor((totalSeconds % 86400) / 3600)
+      const minutes = Math.floor((totalSeconds % 3600) / 60)
+      const seconds = totalSeconds % 60
+      const pad = value => String(value).padStart(2, '0')
+      $runtimeCount.textContent = `${days} ${GLOBAL_CONFIG.runtime} ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+    }
+
+    updateRuntime()
+    runtimeTimer = setInterval(updateRuntime, 1000)
   }
 
   /**
@@ -960,13 +977,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const refreshFn = () => {
     initAdjust()
     justifiedIndexPostUI()
+    GLOBAL_CONFIG.runtime && addRuntime()
 
     if (GLOBAL_CONFIG_SITE.pageType === 'post') {
       addPostOutdateNotice()
       GLOBAL_CONFIG.relativeDate.post && relativeDate(document.querySelectorAll('#post-meta time'))
     } else {
       GLOBAL_CONFIG.relativeDate.homepage && relativeDate(document.querySelectorAll('#recent-posts time'))
-      GLOBAL_CONFIG.runtime && addRuntime()
       addLastPushDate()
       toggleCardCategory()
     }
