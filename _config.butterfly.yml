@@ -144,7 +144,7 @@ darkmode:
 footer:
   owner:
     enable: false
-  custom_text: 'Copyright &copy; 2026 caeamer. All rights reserved.<br>Keep moving, keep building.'
+  custom_text: 'Copyright &copy; 2027 caeamer. All rights reserved.<br>Keep moving, keep building.'
   copyright: false
 
 # 右下角快捷按钮
