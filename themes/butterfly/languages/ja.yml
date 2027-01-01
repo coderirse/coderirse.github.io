@@ -88,7 +88,7 @@ aside:
     last_push_date:
       name: 最終更新日
     site_wordcount: 総文字数
-    site_uv_name: ユーザー数
+    site_uv_name: 訪問数
     site_pv_name: ページビュー数
   more_button: もっと見る
   card_newest_comments:

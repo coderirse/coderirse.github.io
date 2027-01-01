@@ -60,9 +60,9 @@ pnpm run server        # Local preview at http://localhost:4000
 |---------|-------------|
 | `pnpm test`        | Run i18n pipeline unit tests (`node --test`, `test/`) |
 | `pnpm run server` | Start local dev server (i18n pages are generated automatically) |
-| `pnpm run build`  | Generate static files to `public/` |
+| `pnpm run build`  | Generate static files to `public/` (Hexo runs with `TZ` = `config.timezone` via `tools/run-hexo.cjs`) |
 | `pnpm run clean`  | Clear cache and generated files |
-| `pnpm run deploy` | Generate and deploy to GitHub Pages (SSH) |
+| `pnpm run deploy` | Clean, generate and deploy to GitHub Pages (SSH) |
 
 ### Writing a New Post
 
@@ -105,6 +105,7 @@ Every post must follow these conventions so content stays rigorous and machine-r
 - **SEO:** sitemap.xml, atom.xml (RSS), robots.txt, hreflang alternates
 - **Hosting:** GitHub Pages (free)
 - **Analytics:** [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) — free, cookieless, enabled.
+  The sidebar page-view figure is Cloudflare page-load count; the "Visits" figure is Cloudflare `sum.visits` (sessions, not strict unique visitors). A scheduled GitHub Action updates `source/_data/visitor-stats.json` hourly; the frontend reads raw GitHub with a jsDelivr mirror and falls back to build-time values.
   Token lives in top-level `cloudflare_analytics` in `_config.butterfly.yml` (Butterfly 5.x reads it from the root, not under `analytics:`).
 - **CI:** build verification on every push (`.github/workflows/build.yml`)
 
@@ -172,9 +173,9 @@ pnpm run server        # 本地预览 http://localhost:4000
 |------|------|
 | `pnpm test`        | 跑 i18n 管线单元测试（`node --test`，`test/` 目录） |
 | `pnpm run server` | 启动本地开发服务器（i18n 页面自动生成） |
-| `pnpm run build`  | 生成静态文件到 `public/` |
+| `pnpm run build`  | 生成静态文件到 `public/`（Hexo 子进程 `TZ` 取自 `config.timezone`，保证 permalink 日期不随构建机时区变化） |
 | `pnpm run clean`  | 清除缓存和生成文件 |
-| `pnpm run deploy` | 生成并部署到 GitHub Pages（SSH） |
+| `pnpm run deploy` | 清理、生成并部署到 GitHub Pages（SSH） |
 
 ### 发布新文章
 
@@ -214,6 +215,7 @@ git add . && git commit -m "新文章" && git push origin source
 - **SEO:** sitemap.xml、atom.xml（RSS）、robots.txt、hreflang
 - **托管:** GitHub Pages（免费）
 - **统计:** [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)——免费、无 Cookie，已启用。
+  侧栏「总浏览量」取 Cloudflare 页面加载量，「访问次数」取 `sum.visits`（会话数，非严格唯一访客）。GitHub Actions 每小时更新 `source/_data/visitor-stats.json`；前端从 raw GitHub 与 jsDelivr 镜像取数，失败时保留构建期兜底值。
   token 在 `_config.butterfly.yml` 顶层的 `cloudflare_analytics` 键（Butterfly 5.x 从根级读取，不在 `analytics:` 下）。
 - **CI:** 每次推送自动做构建校验（`.github/workflows/build.yml`）
 

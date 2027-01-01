@@ -9,10 +9,11 @@
   "scripts": {
     "i18n:posts": "node scripts/i18n-posts.js",
     "test": "node --test",
-    "build": "hexo generate",
-    "clean": "hexo clean",
-    "deploy": "hexo generate && hexo deploy",
-    "server": "hexo server"
+    "build": "node tools/run-hexo.cjs generate",
+    "clean": "node tools/run-hexo.cjs clean",
+    "deploy": "node tools/run-hexo.cjs clean && node tools/run-hexo.cjs generate && node tools/run-hexo.cjs deploy",
+    "server": "node tools/run-hexo.cjs server",
+    "verify:i18n": "node tools/verify-i18n-build.cjs"
   },
   "hexo": {
     "version": "8.1.2"

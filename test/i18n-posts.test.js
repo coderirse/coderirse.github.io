@@ -87,6 +87,37 @@ test('readConfigTimeZone 读取 _config.yml', () => {
   fs.rmSync(base, { recursive: true, force: true });
 });
 
+test('getDateParts 带偏移字符串按配置时区换算跨日', () => {
+  assert.deepStrictEqual(getDateParts('2026-11-11T23:30:00-05:00', 'f.md', 'Asia/Shanghai'),
+    { year: '2026', month: '11', day: '12' });
+});
+
+test('generateI18nPosts 无时区晚间日期按配置时区取日，与中文 permalink 一致', () => {
+  const base = tmpBase();
+  writePost(base, 'zh-CN', 'evening', POST('k1', '2026-06-13 22:28:16'));
+  writePost(base, 'en', 'evening', POST('k1', '2026-06-13 22:28:16'));
+  generateI18nPosts(base, null, 'Asia/Shanghai');
+
+  const en = fs.readFileSync(path.join(base, 'source', 'generated', 'i18n-posts', 'en', 'evening.md'), 'utf8');
+  assert.match(en, /permalink: \/en\/2026\/06\/13\/evening\//);
+  const zhMap = fs.readFileSync(path.join(base, 'source', 'generated', 'i18n-post-map-zh.js'), 'utf8');
+  assert.match(zhMap, /"\/2026\/06\/13\/evening\/"/);
+  const enMap = fs.readFileSync(path.join(base, 'source', 'generated', 'i18n-post-map-en.js'), 'utf8');
+  assert.match(enMap, /"\/en\/2026\/06\/13\/evening\/"/);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
+test('generateI18nPosts 午夜日期不漂移到前一天', () => {
+  const base = tmpBase();
+  writePost(base, 'zh-CN', 'midnight', POST('k1', '2026-06-12 00:00:00'));
+  writePost(base, 'en', 'midnight', POST('k1', '2026-06-12 00:00:00'));
+  generateI18nPosts(base, null, 'Asia/Shanghai');
+
+  const en = fs.readFileSync(path.join(base, 'source', 'generated', 'i18n-posts', 'en', 'midnight.md'), 'utf8');
+  assert.match(en, /permalink: \/en\/2026\/06\/12\/midnight\//);
+  fs.rmSync(base, { recursive: true, force: true });
+});
+
 test('generateI18nPosts 物化译文 + 生成映射 + 补 cover_type', () => {
   const base = tmpBase();
   writePost(base, 'zh-CN', 'a', POST('k1', '2026-11-11 00:00:01', 'cover: /img/x.png\n'));

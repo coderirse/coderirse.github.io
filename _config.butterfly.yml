@@ -212,9 +212,9 @@ inject:
     # 版本号用于强制刷新 CSS 缓存（GitHub Pages/Fastly 缓存 10 分钟）；改 custom.css 后顺手改这里
     - <link rel="stylesheet" href="/css/custom.css?v=20261227">
   bottom:
-    - <script src="/js/visitor-stats.js"></script>
+    - <script src="/js/visitor-stats.js?v=20270101"></script>
     # 版本号用于强制刷新 JS 缓存（Fastly 缓存 10 分钟）；改 lang-switcher.js 后顺手改这里
-    - <script defer src="/js/lang-switcher.js?v=20261111"></script>
+    - <script defer src="/js/lang-switcher.js?v=20270101"></script>
 
 # 主题自带脚本的缓存版本：修改 themes/butterfly/source/js/main.js 后手动 bump
 CDN:

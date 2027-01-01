@@ -234,10 +234,10 @@ A countdown/count-up tool built around a home-screen widget. The PRD v0.1 and te
 
 Projects I have read or deployed — **not mine**. Each note lists the original author and repository, and focuses on the design and my own judgement.
 
-- [AI Agents Stock](https://github.com/oficcejo/aiagents-stock) — multi-agent stock analysis · [note](/en/2026/06/14/ai-agents-stock/)
-- [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) — research pipeline for Claude Code · [note](/en/2026/06/14/academic-research-skills/)
+- [AI Agents Stock](https://github.com/oficcejo/aiagents-stock) — multi-agent stock analysis · [note](/en/2026/06/13/ai-agents-stock/)
+- [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) — research pipeline for Claude Code · [note](/en/2026/06/13/academic-research-skills/)
 - [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) — a map of the Claude Code ecosystem · [note](/en/2026/07/12/awesome-claude-code/)
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) — an agent that builds its own skills · [note](/en/2026/06/14/hermes-agent/)
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) — an agent that builds its own skills · [note](/en/2026/06/13/hermes-agent/)
 - [tinygrad](https://github.com/tinygrad/tinygrad) — a deep learning framework you can read · [note](/en/2026/07/12/tinygrad/)
 - [Warp](https://github.com/warpdotdev/warp) — turning the terminal into an agent workbench · [note](/en/2026/07/12/warp-terminal/)
 - [BilibiliSponsorBlock](https://github.com/hanydd/BilibiliSponsorBlock) — a discontinued Bilibili sponsor-skipping extension; a local 0.18.0 reconstruction with a self-hosted backend (unofficial, not redistributed) · [note](/en/2027/01/01/bilibili-ad-block/)

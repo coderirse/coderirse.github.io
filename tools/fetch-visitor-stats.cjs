@@ -5,8 +5,8 @@
 //
 // Schema（2026-09 经 GraphQL 内省核实）：
 //   rumPageloadEventsAdaptiveGroups { count, sum { visits } }，按 date 维度分组。
-//   count ≈ 页面浏览量（PV），visits ≈ 访问次数（会话去重，作 UV 的近似值；
-//   Cloudflare 不对外的访客级去重无法通过 GraphQL 获得）。
+//   count = 页面加载量（PV）；visits = 访问次数/会话数（按日求和，不是严格唯一访客）。
+//   JSON 里的 visitors 字段沿用旧键名，实际存的是 visits 累计值。
 const fs = require('fs');
 const path = require('path');
 
@@ -53,6 +53,9 @@ async function gql(query, variables) {
     console.log('::notice::CF_API_TOKEN not set — skipping visitor stats update');
     return;
   }
+  if (!ACCOUNT_TAG || !SITE_TAG) {
+    throw new Error('CF_ACCOUNT_TAG and CF_SITE_TAG must be set');
+  }
   // date_lt 取明天，把今天（进行中的部分）也计入
   const until = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
@@ -68,7 +71,7 @@ async function gql(query, variables) {
   }
 
   let pv = 0;
-  let visitors = 0;
+  let visits = 0;
   for (const chunk of chunks) {
     const data = await gql(QUERY, {
       accountTag: ACCOUNT_TAG,
@@ -76,10 +79,22 @@ async function gql(query, variables) {
       since: chunk.since,
       until: chunk.until
     });
-    const groups = data?.viewer?.accounts?.[0]?.pageloads || [];
+    const accounts = data?.viewer?.accounts;
+    if (!Array.isArray(accounts) || accounts.length === 0) {
+      throw new Error('GraphQL response missing viewer.accounts (check accountTag / token permissions)');
+    }
+    const groups = accounts[0]?.pageloads;
+    if (!Array.isArray(groups)) {
+      throw new Error('GraphQL response missing pageloads groups (check siteTag)');
+    }
     for (const g of groups) {
-      pv += g.count || 0;
-      visitors += g.sum?.visits || 0;
+      const count = Number(g.count);
+      const chunkVisits = Number(g.sum?.visits ?? 0);
+      if (!Number.isFinite(count) || !Number.isFinite(chunkVisits)) {
+        throw new Error(`Unexpected pageload metric values: ${JSON.stringify(g)}`);
+      }
+      pv += count;
+      visits += chunkVisits;
     }
   }
 
@@ -92,9 +107,13 @@ async function gql(query, variables) {
   // 其历史峰值含取整虚高，换算法后一次性作废旧基准（method 不同则重置下限）。
   const METHOD = 'chunked-exact-v1';
   const prevUsable = previous.method === METHOD ? previous : {};
+  // 已有累计数据却拿到 0，通常意味着 siteTag / 权限 / API 异常；拒绝写入假刷新。
+  if (pv === 0 && (prevUsable.pv || 0) > 0) {
+    throw new Error(`Cloudflare returned 0 pageviews (previous ${prevUsable.pv}); refusing to overwrite stats`);
+  }
   const stats = {
     pv: Math.max(pv, prevUsable.pv || 0),
-    visitors: Math.max(visitors, prevUsable.visitors || 0),
+    visitors: Math.max(visits, prevUsable.visitors || 0),
     since: SINCE,
     method: METHOD,
     updated: new Date().toISOString()

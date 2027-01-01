@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # 与站点 config.timezone 保持一致，避免 permalink 日期随 runner 时区漂移
+      TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v7
 
@@ -36,4 +39,5 @@ jobs:
           fi
           test -f public/en/index.html || { echo "::error::en index missing"; exit 1; }
           test -f public/ja/index.html || { echo "::error::ja index missing"; exit 1; }
+          node tools/verify-i18n-build.cjs
           echo "Build output OK"

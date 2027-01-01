@@ -38,24 +38,34 @@ function splitFrontmatter(content, filePath) {
   return { frontmatterText: match[1], body: match[2] };
 }
 
+function formatDateInTimeZone(date, timeZone) {
+  // en-CA 输出 YYYY-MM-DD；与 Hexo permalink 使用 config.timezone 一致。
+  const formatted = new Intl.DateTimeFormat('en-CA', {
+    timeZone: timeZone || 'UTC',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(date);
+  const [year, month, day] = formatted.split('-');
+  return { year, month, day };
+}
+
 function getDateParts(dateValue, filePath, timeZone) {
   if (dateValue instanceof Date && !Number.isNaN(dateValue.getTime())) {
-    // 与 Hexo permalink 使用时区（config.timezone）一致，避免带偏移的日期
-    // 让 en/ja 的 permalink 与中文错位一天。en-CA 输出 YYYY-MM-DD。
-    const formatted = new Intl.DateTimeFormat('en-CA', {
-      timeZone: timeZone || 'UTC',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).format(dateValue);
-    const [year, month, day] = formatted.split('-');
-    return { year, month, day };
+    return formatDateInTimeZone(dateValue, timeZone);
   }
-  const match = String(dateValue || '').match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (!match) {
-    throw new Error(`无法解析日期: ${filePath}`);
+  const raw = String(dateValue || '').trim();
+  // 不带时区的日期/时间按配置时区的「墙上时间」处理（与 frontmatter 语义一致）。
+  const naive = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?$/);
+  if (naive) {
+    return { year: naive[1], month: naive[2], day: naive[3] };
   }
-  return { year: match[1], month: match[2], day: match[3] };
+  // 带 Z / ±HH:mm 偏移的日期字符串按配置时区换算日历日。
+  const parsed = new Date(raw);
+  if (!Number.isNaN(parsed.getTime())) {
+    return formatDateInTimeZone(parsed, timeZone);
+  }
+  throw new Error(`无法解析日期: ${filePath}`);
 }
 
 function readConfigTimeZone(baseDir) {
@@ -124,7 +134,9 @@ function generateI18nPosts(baseDir, logger, timeZone) {
       .forEach((fileName) => {
         const filePath = path.join(dirPath, fileName);
         const content = fs.readFileSync(filePath, 'utf8');
-        const meta = parseFrontmatter(content);
+        // hexo-front-matter 5 对不带时区的 YAML 日期默认按 UTC 解析；
+        // 显式传入 config.timezone，否则晚间文章会漂移到次日，与中文 permalink 错位。
+        const meta = parseFrontmatter(content, { defaultTimeZone: tz });
         const translationKey = meta.translation_key;
 
         if (!translationKey) {
