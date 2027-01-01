@@ -2,7 +2,7 @@
   // ---- 同步字体修复：在 DOM 解析前执行，消除闪版 ----
   (function fixFontSync() {
     var p = window.location.pathname;
-    var lang = p.startsWith('/en/') ? 'en' : p.startsWith('/ja/') ? 'ja' : 'zh-CN';
+    var lang = /^\/en(\/|$)/.test(p) ? 'en' : /^\/ja(\/|$)/.test(p) ? 'ja' : 'zh-CN';
     var fonts = {
       'zh-CN': '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif',
       'ja': '-apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "BIZ UDPGothic", "PingFang SC", "Microsoft YaHei", sans-serif',
