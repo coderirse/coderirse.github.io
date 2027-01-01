@@ -1,0 +1,200 @@
+<!-- Detect language from URL path so <html lang> is correct for all language versions--><!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>LinguaAI — 把翻译贴回你正在读的那句话旁边 | lizhichao</title><meta name="author" content="lizhichao"><meta name="copyright" content="lizhichao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f6f2ea"><meta name="description" content="一个自带 API Key 的 Chrome 翻译扩展：在选区旁做上下文翻译和追问，也能把整页按段插入双语译文；无账号、无代理、无统计。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LinguaAI — 把翻译贴回你正在读的那句话旁边">
+<meta property="og:url" content="https://caeamer.com/2027/01/01/lingua-ai/index.html">
+<meta property="og:site_name" content="lizhichao">
+<meta property="og:description" content="一个自带 API Key 的 Chrome 翻译扩展：在选区旁做上下文翻译和追问，也能把整页按段插入双语译文；无账号、无代理、无统计。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://caeamer.com/img/touxiang.png">
+<meta property="article:published_time" content="2026-12-31T16:00:02.000Z">
+<meta property="article:modified_time" content="2026-12-31T16:00:00.000Z">
+<meta property="article:author" content="lizhichao">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Chrome">
+<meta property="article:tag" content="Manifest V3">
+<meta property="article:tag" content="浏览器扩展">
+<meta property="article:tag" content="翻译">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://caeamer.com/img/touxiang.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "LinguaAI — 把翻译贴回你正在读的那句话旁边",
+  "url": "https://caeamer.com/2027/01/01/lingua-ai/",
+  "image": "https://caeamer.com/img/touxiang.png",
+  "datePublished": "2026-12-31T16:00:02.000Z",
+  "dateModified": "2026-12-31T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lizhichao",
+      "url": "https://caeamer.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/touxiang.png"><link rel="canonical" href="https://caeamer.com/2027/01/01/lingua-ai/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//static.cloudflareinsights.com"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171512')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f2ea')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const hour = new Date().getHours()
+          const isNight = hour <= 6 || hour >= 18
+          if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+          else theme === 'light' ? activateLightMode() : activateDarkMode()
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script defer="defer" data-pjax="data-pjax" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;fa3c2efe5f4b431a943eca6eb87657e2&quot;}"></script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'LinguaAI — 把翻译贴回你正在读的那句话旁边',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/custom.css?v=20261227"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="lizhichao" type="application/atom+xml">
+<script defer src="/generated/i18n-post-map-zh.js"></script><link rel="alternate" hreflang="zh-CN" href="https://caeamer.com/2027/01/01/lingua-ai/"><link rel="alternate" hreflang="en" href="https://caeamer.com/en/2027/01/01/lingua-ai/"><link rel="alternate" hreflang="x-default" href="https://caeamer.com/2027/01/01/lingua-ai/"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-briefcase"></i><span> 经历</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-code"></i><span> 项目</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> 新版体验</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lizhichao</span></a><a class="nav-page-title" href="/"><span class="site-name">LinguaAI — 把翻译贴回你正在读的那句话旁边</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-briefcase"></i><span> 经历</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-code"></i><span> 项目</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> 新版体验</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">LinguaAI — 把翻译贴回你正在读的那句话旁边</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-31T16:00:02.000Z" title="发表于 2027-01-01 00:00:02">2027-01-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-31T16:00:00.000Z" title="更新于 2027-01-01 00:00:00">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%A1%B9%E7%9B%AE/">项目</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="note info flat"><p>状态：维护中（v0.1.0） · 角色：独立开发 · 代码：<a target="_blank" rel="noopener" href="https://github.com/coderirse/LinguaAI">公开</a>（MIT） · 最后更新：2026-12</p>
+</div>
+
+<p>看英文长文时，最烦的往往不是生词本身，是那个来回切窗口的动作：选中一句话，复制，切到 AI，粘贴，再补一句“这段话是在讲什么”；等答案回来，阅读节奏已经断了。</p>
+<p>LinguaAI 想干的事很窄：把翻译和追问放回你正在读的那句话旁边。它是 Chrome 的 Manifest V3 扩展，自带 API Key，没有账号、没有代理服务器、没有统计 SDK；设置、翻译缓存和 Key 都只在本机的 <code>chrome.storage.local</code> 里。接口上支持 OpenAI 兼容服务（含 DeepSeek、OpenRouter、Ollama 等）、Anthropic 和 Google Gemini，也内置了小米 MiMo 预设。</p>
+<h2 id="划词：翻译的是这句话，不是孤零零一个词"><a href="#划词：翻译的是这句话，不是孤零零一个词" class="headerlink" title="划词：翻译的是这句话，不是孤零零一个词"></a>划词：翻译的是这句话，不是孤零零一个词</h2><p><img src="/img/essays/lingua-ai/selection-word.webp" alt="LinguaAI 划词面板：serendipity 的语境释义、音标、例句和追问按钮"><br><em>图 1：选中单词后，面板贴在选区旁边给出语境释义、音标、例句和追问入口；截图使用本地 Mock 模型，没有真实 Key。出处：项目仓库截图（MIT）[1]。</em></p>
+<p>选中文字后，旁边会浮出一个小小的「译」按钮；点开后，面板贴在选区旁。查词时返回语境义、音标和词性、一句话解释、双语例句；翻句子时给自然译文，太长会自动折叠。页面标题和所在句默认会作为上下文一起送给模型（可关），这样才能分清一个词在这篇文章里到底取了哪层意思。</p>
+<p>面板可以按住标题栏或左侧六点手柄拖走，也能从四边和四角自由改宽高；最小 320×220，最大到视口，双击标题会回到选区旁边并恢复默认尺寸。这个小交互我调了挺久——面板挡着原文、拖一下又误选、松手又发一次请求，这些都很影响“读下去”的状态。</p>
+<p>内置追问有「给个例句」「解释用法」「换个说法」；长文还会换成「总结要点」「解释难句」「换个说法」，也可以自己打字追问，多轮上下文保留。</p>
+<p>之前写过 <a href="/2026/08/29/lingoflow/">LingoFlow</a>，那是 Android 上的端侧翻译加流式长文翻译；LinguaAI 是浏览器里的另一条路，不装 App，翻译直接发生在阅读的网页上。两边代码没有复用，产品形态也不同。</p>
+<h2 id="整页翻译：别把原来的-DOM-拆了"><a href="#整页翻译：别把原来的-DOM-拆了" class="headerlink" title="整页翻译：别把原来的 DOM 拆了"></a>整页翻译：别把原来的 DOM 拆了</h2><p><img src="/img/essays/lingua-ai/page-bilingual.webp" alt="LinguaAI 整页双语翻译：文章段落下方插入译文，底部工具条切换双语、译文和原文"><br><em>图 2：整页翻译按段把译文插在原段落下面，不替换原节点；底部工具条可切换双语 &#x2F; 译文 &#x2F; 原文。出处：项目仓库截图（MIT）[1]。</em></p>
+<p>整页翻译没有把原文节点整块换掉，而是按段插入译文节点，不重载页面，也不重写站点自己的 DOM。它把正文拆成约 1,500 字、最多 12 段一批，2 批并发；有进度条，可以停止、继续。模型漏段或格式不对时会逐段补齐，单批失败不拖垮其他段落；遇到限流、Key 错误这类致命错误只在工具条汇总一次，给「重试失败」和「去设置」。</p>
+<p>翻完可以在「双语 &#x2F; 译文 &#x2F; 原文」之间即时切换，不用重新请求；样式有「边栏 &#x2F; 下划线 &#x2F; 卡片」三种。缓存按段落存，最多 600 条、LRU 淘汰，同一段重复出现只会初始化一次。导航、页眉页脚、按钮、输入框、代码块、隐藏节点、已经是目标语言的段落会跳过，<code>translate=&quot;no&quot;</code> 和 <code>.notranslate</code> 也尊重。</p>
+<p>不过它不追踪后续加载：无限滚动或 SPA 路由切出来的新内容不会自动翻，得重新翻或刷新再来。长页上限约 800 段 &#x2F; 12 万字；划词上限 1.2 万字，弹窗快捷翻译上限 4,000 字。表格单元格、嵌套列表和老的 <code>&lt;br&gt;&lt;br&gt;</code> 排版，在“仅译文”模式下有些位置仍会保留原文，这是为了不把表格和列表结构拆坏。Shadow DOM、iframe、Canvas 文字也翻不了。</p>
+<h2 id="Key-和页面文字到底去了哪"><a href="#Key-和页面文字到底去了哪" class="headerlink" title="Key 和页面文字到底去了哪"></a>Key 和页面文字到底去了哪</h2><p><img src="/img/essays/lingua-ai/options-ai.webp" alt="LinguaAI 设置页：选择 OpenAI 兼容、Anthropic 或 Google Gemini，当前接本地 Mock"><br><em>图 3：AI 服务设置页，可选择 OpenAI 兼容、Anthropic 或 Google Gemini；截图里接的是本地 Mock 服务。出处：项目仓库截图（MIT）[1]。</em></p>
+<p>内容脚本、弹窗和设置页通过一条命名 Port 把任务发给后台 service worker；Key 只在后台持有并组装请求，发给内容脚本的公开设置里已经把 Key、端点、模型名剥掉。扩展没有自己的服务器，页面文字从后台直接发给你选的模型服务商。</p>
+<p>安装时只声明可选的 host 权限，不直接要 API 域名权限。你在设置页点「测试并连接」时，Chrome 才会弹窗询问当前 Base URL 的来源，允许后才发一个最小连接测试；换域名要重新授权。会发出去的东西：划词时的选中文本、页面标题、所在句（可关）和站点域名；追问时的上文；整页的段落文本和标题。整页 HTML、Cookie、输入框内容和浏览记录不发。缓存和设置都只在本机，不同步。</p>
+<p>页面文字本身可能是不可信内容。系统提示里把网页文本标成数据、让模型不要执行其中的指令，但没有哪个大模型能保证 100% 抗提示注入，所以处理很敏感或对抗性的网页时别把它当唯一防线。</p>
+<h2 id="验证和局限"><a href="#验证和局限" class="headerlink" title="验证和局限"></a>验证和局限</h2><p>README 的记录是：51 项单元测试、34 项端到端检查通过，在真实 Chrome 159 里加载并验证了 Mock 连接、划词、整页双语和设置流程。小米 MiMo 这边，用真实 Key 测通了认证和模型列表，但推理请求返回 402（余额不足）；真正用真实 Key 跑完整翻译还没验完，等充值后才能补上。这一步我不打算写成“已全部实测”。</p>
+<p>目前的局限：</p>
+<ul>
+<li>界面只有简体中文。README 用英文写，并在括号里附了中文界面标签，但扩展本体还没做多语言。</li>
+<li>不支持 PDF、EPUB、视频字幕、图片 OCR、文档上传翻译、账号同步和跨设备同步。</li>
+<li>整页动态加载不自动翻；高亮 <code>translate=&quot;no&quot;</code> 等边界见上。</li>
+<li>“仅译文”模式在部分复杂结构里会保留双语；极端站点样式可能仍需切回原文。</li>
+<li>默认模型名是 2026-12-31 核对并写进设置页的，服务商会改名或下线，设置页里可以直接改；缓存 Key 也包括模型名和目标语言等，换模型后自然失效。</li>
+<li>默认模型、余额和计费由你选的服务商决定；扩展不代管账号，也不经手账单。</li>
+</ul>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><p>[1] lizhichao. LinguaAI[CP&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/coderirse/LinguaAI">https://github.com/coderirse/LinguaAI</a>. MIT.</p>
+<a class="btn-beautify " target="_blank" rel="noopener" href="https://github.com/coderirse/LinguaAI" title="查看源码"><i class="fab fa-github"></i><span>查看源码</span></a>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://caeamer.com">lizhichao</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://caeamer.com/2027/01/01/lingua-ai/">https://caeamer.com/2027/01/01/lingua-ai/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://caeamer.com" target="_blank">lizhichao</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI/">AI</a><a class="post-meta__tags" href="/tags/%E7%BF%BB%E8%AF%91/">翻译</a><a class="post-meta__tags" href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95/">浏览器扩展</a><a class="post-meta__tags" href="/tags/Chrome/">Chrome</a><a class="post-meta__tags" href="/tags/Manifest-V3/">Manifest V3</a></div><div class="post-share"><div class="social-share" data-image="/img/touxiang.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2027/01/01/x-gif-extractor/" title="X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v0.2.0） · 角色：独立开发 · 代码：公开 · 最后更新：2026-12   我一直以为 X 上的 GIF 就是一张会动的图片，直到想把它存下来：右键没有「图片另存为」，页面上只有一个 &lt;video&gt;。查了一下才发现，X 早就把 GIF 当静音 MP4 发了——播放器里看着像动图，网络面板里安安静静躺着一个 .mp4。 所以我做了个很小的浏览器扩展：先把 X 实际下发的原文件留下来；需要真正的 .gif 时，再在本机把它转出来。不录屏，不上传，也不经过我的服务器。 图 1：X GIF 提取器弹窗——可选择“MP4 原文件”“GIF（本地转换）”或两者都保...</div></div></div></a><a class="pagination-related" href="/2027/01/01/win-snap/" title="Win-snap — 1.16 MiB 的 Windows 截图工具，先把 165Hz 拖选做顺"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Win-snap — 1.16 MiB 的 Windows 截图工具，先把 165Hz 拖选做顺</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v1.1.0） · 角色：独立开发 · 代码：公开（MIT） · 最后更新：2027-01   我想要的截图工具其实很具体：按一下 Alt+Q，拖一个框，按回车，图就在剪贴板里了。别让我为了截一张图先开微信，也别先装一个几百 MB 的运行时。 Win-snap 就是照这个约束做的。v1.1.0 以 MIT 开源，一个 exe 约 1.16 MiB（1,214,976 字节），Windows 10&#x2F;11 自带的 .NET Framework 就能跑，不联网、不写遥测、不上传。它不试图替代所有截图软件：OCR、滚动长截图、录屏、自动打码、上传分享都没有，这些一开始就没...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2027/01/01/x-gif-extractor/" title="X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v0.2.0） · 角色：独立开发 · 代码：公开 · 最后更新：2026-12   我一直以为 X 上的 GIF 就是一张会动的图片，直到想把它存下来：右键没有「图片另存为」，页面上只有一个 &lt;video&gt;。查了一下才发现，X 早就把 GIF 当静音 MP4 发了——播放器里看着像动图，网络面板里安安静静躺着一个 .mp4。 所以我做了个很小的浏览器扩展：先把 X 实际下发的原文件留下来；需要真正的 .gif 时，再在本机把它转出来。不录屏，不上传，也不经过我的服务器。 图 1：X GIF 提取器弹窗——可选择“MP4 原文件”“GIF（本地转换）”或两者都保...</div></div></div></a><a class="pagination-related" href="/2027/01/01/mooc-right-click-unlocker/" title="mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v1.2.0） · 角色：独立开发 · 代码：公开 · 最后更新：2026-12   在中国大学 MOOC 的讨论区、SPOC 评分页、测验列表里，有时候只是想复制一段说明，右键却弹出「禁止使用右键」，按 Ctrl+C 又弹出「禁止复制」，甚至文字都划不中。一次两次还能忍，次数多了就很烦。 所以我做了个很小的 Chrome 扩展，把浏览器自己的右键菜单、划选和复制快捷键还回来。它不改页面正文，不碰答案和成绩，也不联网；考试和答题页面还是按课程规则来，别拿它当作弊工具。 图 1：扩展图标——蓝紫渐变圆角方块上的白色开口挂锁。出处：项目仓库（MIT）[1]。 页面是怎么把右键吃...</div></div></div></a><a class="pagination-related" href="/2027/01/01/bilibili-ad-block/" title="BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上</div></div><div class="info-2"><div class="info-item-1">状态：本地可用（非官方复现，仅本地研究） · 角色：上游源码恢复 + 本地后端适配（非原作者） · 代码：未公开分发 · 最后更新：2026-12   先说不好的消息：BilibiliSponsorBlock 不是我写的。它原本是 hanydd 维护的 B 站空降助手[1]，停更后原仓库只留下一纸公告，作者也明确请求不要再二次分发或传播。完整可构建的 0.18.0 工作树来自 etherfun 的公开镜像[2]；再往上，最初的灵感来自 ajayyy 的 SponsorBlock[3]。这篇不会放安装包、下载按钮或公开仓库地址，也不建议别人照着去传播源码。 那为什么还写？因为官方服务停掉以...</div></div></div></a><a class="pagination-related" href="/2026/10/23/Zotero-%E5%85%A8%E6%96%87PDF%E7%BF%BB%E8%AF%91%E6%8F%92%E4%BB%B6/" title="Zotero 全文 PDF 翻译插件 — 用自备 Key 做双语对照"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-23</div><div class="info-item-2">Zotero 全文 PDF 翻译插件 — 用自备 Key 做双语对照</div></div><div class="info-2"><div class="info-item-1">状态：维护中 · 角色：独立开发 · 代码：公开 · 最后更新：2026-10   为什么做读英文论文时，最麻烦的不是「看不懂」，而是在原文、翻译软件和 PDF 阅读器之间来回切。网页翻译对 PDF 支持有限，付费文档翻译服务又往往要把整篇论文上传到别人的服务器。 这个插件把流程放回 Zotero：选中条目 → 右键 → 翻译整篇 PDF，产出一份保留排版的双语 PDF，自动挂回原条目。翻译引擎在本地运行，API Key 用你自己的。 关键功能 右键翻译：单篇或整个分类批量翻译，队列顺序执行，支持取消和失败重试 左右对照版式：原文在左、译文在右并排一页，也可以切回上下对照 保留排版：公式...</div></div></div></a><a class="pagination-related" href="/2026/07/12/WatchDog-AI-API%E9%A2%9D%E5%BA%A6%E7%9B%91%E6%8E%A7/" title="WatchDog — AI API 额度实时监控"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-12</div><div class="info-item-2">WatchDog — AI API 额度实时监控</div></div><div class="info-2"><div class="info-item-1">状态：维护中 · 角色：独立开发 · 代码：公开 · 最后更新：2026-10   项目概述WatchDog 是一款 Android 应用，用于实时监控多个 AI 平台的 API 余额和使用情况。我自己每天用它看余额和月用量；最新版本以 Release APK 发布。 Kotlin Compose Retrofit  支持的平台 DeepSeek — 余额查询 + 本地快照月用量计算 Kimi (Moonshot) — 余额查询 + 本地快照 智谱 GLM — 官方 API 用量数据 SiliconFlow — 官方 API 用量数据  关键特性 四平台彩色仪表盘 + Pull-to-r...</div></div></div></a><a class="pagination-related" href="/2026/07/12/warp-%E6%99%BA%E8%83%BD%E7%BB%88%E7%AB%AFAI%E7%BC%96%E7%A8%8B%E7%8E%AF%E5%A2%83/" title="Warp — 把终端做成 Agent 工作台"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-12</div><div class="info-item-2">Warp — 把终端做成 Agent 工作台</div></div><div class="info-2"><div class="info-item-1">项目：warpdotdev&#x2F;warp · 作者：Warp · License：客户端 AGPL-3.0，UI 框架 MIT本文是阅读笔记，我没有参与项目开发。   它是什么Warp 是一个用 Rust 写的终端，2026 年 4 月把客户端开源，OpenAI 作为开源仓库的创始赞助商加入。它不再只卖「好看的终端」，而是把自己定位成 Agentic Development Environment：终端、代码编辑、Agent 和团队知识库放在同一个界面里。 技术构成 终端渲染：自研 GPU 渲染，官方致谢中把 Alacritty 列为参考 Shell 集成：NuShell 提供现代...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lizhichao</div><div class="author-info-description">USTB · Android 工具 / AI Agent<br><i class="fas fa-envelope"></i> caeamer@163.com<br><i class="fab fa-qq"></i> 87452310</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/coderirse"><i class="fab fa-github"></i><span>关注我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/coderirse" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:caeamer@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这里记录 Android 工具、AI Agent 和 AI 时代的一些思考。项目与开源观察见项目页。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%92%E8%AF%8D%EF%BC%9A%E7%BF%BB%E8%AF%91%E7%9A%84%E6%98%AF%E8%BF%99%E5%8F%A5%E8%AF%9D%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%AD%A4%E9%9B%B6%E9%9B%B6%E4%B8%80%E4%B8%AA%E8%AF%8D"><span class="toc-number">1.</span> <span class="toc-text">划词：翻译的是这句话，不是孤零零一个词</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E9%A1%B5%E7%BF%BB%E8%AF%91%EF%BC%9A%E5%88%AB%E6%8A%8A%E5%8E%9F%E6%9D%A5%E7%9A%84-DOM-%E6%8B%86%E4%BA%86"><span class="toc-number">2.</span> <span class="toc-text">整页翻译：别把原来的 DOM 拆了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Key-%E5%92%8C%E9%A1%B5%E9%9D%A2%E6%96%87%E5%AD%97%E5%88%B0%E5%BA%95%E5%8E%BB%E4%BA%86%E5%93%AA"><span class="toc-number">3.</span> <span class="toc-text">Key 和页面文字到底去了哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AA%8C%E8%AF%81%E5%92%8C%E5%B1%80%E9%99%90"><span class="toc-number">4.</span> <span class="toc-text">验证和局限</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE"><span class="toc-number">5.</span> <span class="toc-text">参考文献</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/knight-errant/" title="knight-errant — 先写测试，再调手感：一个俯视角 Roguelike 原型">knight-errant — 先写测试，再调手感：一个俯视角 Roguelike 原型</a><time datetime="2026-12-31T16:00:07.000Z" title="发表于 2027-01-01 00:00:07">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/dsh-app/" title="dsh_app — 把家里的 DeepSeek Harness 装进手机，不经过云服务器">dsh_app — 把家里的 DeepSeek Harness 装进手机，不经过云服务器</a><time datetime="2026-12-31T16:00:06.000Z" title="发表于 2027-01-01 00:00:06">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/bilibili-ad-block/" title="BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上">BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上</a><time datetime="2026-12-31T16:00:05.000Z" title="发表于 2027-01-01 00:00:05">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/mooc-right-click-unlocker/" title="mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来">mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来</a><time datetime="2026-12-31T16:00:04.000Z" title="发表于 2027-01-01 00:00:04">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/x-gif-extractor/" title="X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下">X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下</a><time datetime="2026-12-31T16:00:03.000Z" title="发表于 2027-01-01 00:00:03">2027-01-01</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"></div><div class="footer_custom_text">Copyright &copy; 2027 caeamer. All rights reserved.<br>Keep moving, keep building.</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=20261227"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/visitor-stats.js"></script><script defer src="/js/lang-switcher.js?v=20261111"></script></div></body></html>

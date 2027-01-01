@@ -1,0 +1,212 @@
+<!-- Detect language from URL path so <html lang> is correct for all language versions--><!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下 | lizhichao</title><meta name="author" content="lizhichao"><meta name="copyright" content="lizhichao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f6f2ea"><meta name="description" content="只在本机工作的 X GIF 提取扩展：保存 X 实际下发的原始 MP4，也可在浏览器里转成真正的 GIF，不录屏、不上传。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下">
+<meta property="og:url" content="https://caeamer.com/2027/01/01/x-gif-extractor/index.html">
+<meta property="og:site_name" content="lizhichao">
+<meta property="og:description" content="只在本机工作的 X GIF 提取扩展：保存 X 实际下发的原始 MP4，也可在浏览器里转成真正的 GIF，不录屏、不上传。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://caeamer.com/img/touxiang.png">
+<meta property="article:published_time" content="2026-12-31T16:00:03.000Z">
+<meta property="article:modified_time" content="2026-12-31T16:00:00.000Z">
+<meta property="article:author" content="lizhichao">
+<meta property="article:tag" content="Chrome">
+<meta property="article:tag" content="GIF">
+<meta property="article:tag" content="JavaScript">
+<meta property="article:tag" content="浏览器扩展">
+<meta property="article:tag" content="隐私">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://caeamer.com/img/touxiang.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下",
+  "url": "https://caeamer.com/2027/01/01/x-gif-extractor/",
+  "image": "https://caeamer.com/img/touxiang.png",
+  "datePublished": "2026-12-31T16:00:03.000Z",
+  "dateModified": "2026-12-31T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lizhichao",
+      "url": "https://caeamer.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/touxiang.png"><link rel="canonical" href="https://caeamer.com/2027/01/01/x-gif-extractor/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//static.cloudflareinsights.com"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171512')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f2ea')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const hour = new Date().getHours()
+          const isNight = hour <= 6 || hour >= 18
+          if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+          else theme === 'light' ? activateLightMode() : activateDarkMode()
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script defer="defer" data-pjax="data-pjax" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;fa3c2efe5f4b431a943eca6eb87657e2&quot;}"></script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/custom.css?v=20261227"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="lizhichao" type="application/atom+xml">
+<script defer src="/generated/i18n-post-map-zh.js"></script><link rel="alternate" hreflang="zh-CN" href="https://caeamer.com/2027/01/01/x-gif-extractor/"><link rel="alternate" hreflang="en" href="https://caeamer.com/en/2027/01/01/x-gif-extractor/"><link rel="alternate" hreflang="x-default" href="https://caeamer.com/2027/01/01/x-gif-extractor/"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-briefcase"></i><span> 经历</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-code"></i><span> 项目</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> 新版体验</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lizhichao</span></a><a class="nav-page-title" href="/"><span class="site-name">X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-briefcase"></i><span> 经历</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-code"></i><span> 项目</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> 新版体验</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-31T16:00:03.000Z" title="发表于 2027-01-01 00:00:03">2027-01-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-31T16:00:00.000Z" title="更新于 2027-01-01 00:00:00">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%A1%B9%E7%9B%AE/">项目</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="note info flat"><p>状态：维护中（v0.2.0） · 角色：独立开发 · 代码：<a target="_blank" rel="noopener" href="https://github.com/coderirse/X-GIF-Extraction">公开</a> · 最后更新：2026-12</p>
+</div>
+
+<p>我一直以为 X 上的 GIF 就是一张会动的图片，直到想把它存下来：右键没有「图片另存为」，页面上只有一个 <code>&lt;video&gt;</code>。查了一下才发现，X 早就把 GIF 当静音 MP4 发了——播放器里看着像动图，网络面板里安安静静躺着一个 <code>.mp4</code>。</p>
+<p>所以我做了个很小的浏览器扩展：先把 X 实际下发的原文件留下来；需要真正的 <code>.gif</code> 时，再在本机把它转出来。不录屏，不上传，也不经过我的服务器。</p>
+<p><img src="/img/essays/x-gif-extractor/popup.png" alt="X GIF 提取器弹窗：勾选 MP4 原文件与 GIF（本地转换），可单条保存或全部保存"><br><em>图 1：X GIF 提取器弹窗——可选择“MP4 原文件”“GIF（本地转换）”或两者都保存。出处：项目仓库截图（MIT）[1]。</em></p>
+<h2 id="X-的-GIF-到底是什么"><a href="#X-的-GIF-到底是什么" class="headerlink" title="X 的 GIF 到底是什么"></a>X 的 GIF 到底是什么</h2><p>在帖子里，它通常是一个 <code>&lt;video&gt;</code>，地址长这样：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://video.twimg.com/tweet_video/&lt;mediaId&gt;.mp4</span><br></pre></td></tr></table></figure>
+
+<p>普通视频走 <code>/amplify_video/</code> 或 <code>/ext_tw_video/</code>，这个扩展刻意只认 <code>/tweet_video/</code>，不碰普通视频。也就是说，你点「保存 MP4 原文件」拿到的就是 X CDN 上那一份原始字节，不是截屏、不是录屏，也不是我重新压的。</p>
+<h2 id="两个格式，三种选法"><a href="#两个格式，三种选法" class="headerlink" title="两个格式，三种选法"></a>两个格式，三种选法</h2><p>0.1.0 只会存 MP4，0.2.0 补上了本地转 GIF。现在弹窗里能勾：</p>
+<ul>
+<li><strong>MP4 原文件</strong>：从 X 的 CDN 原样下载；</li>
+<li><strong>GIF（本地转换）</strong>：在浏览器里把这份 MP4 转成真正的 GIF；</li>
+<li>或者两个都勾，一条记录一次存两份。</li>
+</ul>
+<p>只选一种格式时，单条保存会弹「另存为」；两个都选（或者点「全部保存」）时，文件直接进浏览器下载目录，省得连弹好几个框。勾选偏好保存在扩展自己的本地存储里，下次打开还在。</p>
+<h2 id="为什么没塞-ffmpeg"><a href="#为什么没塞-ffmpeg" class="headerlink" title="为什么没塞 ffmpeg"></a>为什么没塞 ffmpeg</h2><p>最省事的思路是上 <code>ffmpeg.wasm</code>，但我最后没这么做。维护中的 <code>@ffmpeg/core</code> 解包后大概 25–125 MB，新版本还牵涉 GPL-2.0-or-later（有的构建甚至开了 nonfree），而这个项目是 MIT；只为了转 GIF 背这么大一坨，不太划算。</p>
+<p>现在的内置转换走的是另一条路：Chrome 自带的 H.264 解码器负责解码，<code>modern-gif</code> 2.1.0 负责编码[2]。后者随扩展打包，大概 32 KB，MIT 许可，跑在 MV3 的 offscreen document 里，不用下载远程代码，也不用 ffmpeg 二进制。代价是参数固定：15 fps、最多 255 色、不抖动、无限循环，最多 1800 帧（15 fps 下 120 秒），输入上限 200 MiB。</p>
+<p>参考样本是一段 480×640、约 8 秒的 GIF：原始 MP4 271,439 字节；Chrome 159 里内置转换得到 4,767,873 字节、120 帧、8.000 秒、无限循环。同样样本用 ffmpeg CLI[3] 的 <code>quality</code> 配置，输出是 8,040,759 字节，带 sierra 抖动，两者本来就不是同一套编码参数，别指望字节一致。</p>
+<p>项目里还留了一个可选的 Python&#x2F;ffmpeg 命令行工具，带 <code>quality</code> 和 <code>wechat</code> 两个配置。<code>wechat</code> 配置把颜色压到 96 色、15 fps、不抖动，样本输出 4,788,741 字节（约 4.57 MiB）。这是项目记录的 19 组参数对比里选出来的一个折中，不是微信官方规范，也不保证每个版本都吃这一套。扩展本身不走 ffmpeg，也不调用 fxtwitter；只有可选的取数脚本会去请求 fxtwitter API[4]，那是另一回事。</p>
+<h2 id="安全边界和隐私"><a href="#安全边界和隐私" class="headerlink" title="安全边界和隐私"></a>安全边界和隐私</h2><p>这个扩展只在你点它的时候扫描当前 X 页面，读取页面里已经渲染出来的 <code>&lt;video&gt;</code> 和附近推文信息（作者、帖子链接、文本摘要），用来列清单和生成文件名。页面内容不会发给开发者，也没有统计 SDK、远程日志之类的东西；弹窗封面直接从 <code>pbs.twimg.com</code> 加载，原文件从 <code>video.twimg.com</code> 直达你的浏览器，中间没有我的代理服务。</p>
+<p>我比较在意的几条校验：</p>
+<ul>
+<li>只接受 <code>https://video.twimg.com/tweet_video/&lt;id&gt;.mp4</code>，其他域名、端口、凭据和路径都拒掉，查询串和片段会被丢掉；</li>
+<li>service worker 在真正下载前再校验一次 URL 和文件名，文件名只保留 ASCII 安全字符；</li>
+<li>本地生成的 GIF 必须是扩展自己的 offscreen document 产出的 <code>blob:chrome-extension://&lt;id&gt;/...</code>，不接任意 <code>http:</code>&#x2F;<code>data:</code>&#x2F;<code>blob:</code> 地址；</li>
+<li>下载完或中断后释放 blob，另有 10 分钟兜底清理；offscreen document 空闲 30 秒就关掉。</li>
+</ul>
+<p>权限只申请了 <code>activeTab</code>、<code>scripting</code>、<code>downloads</code>、<code>offscreen</code>，以及 <code>x.com</code>、<code>twitter.com</code> 这几个站点。取 GIF 时请求 <code>video.twimg.com</code> 不需要额外主机权限，是因为它的 CDN 允许跨域；扩展没有申请别的网站访问权。</p>
+<h2 id="它不好用的地方"><a href="#它不好用的地方" class="headerlink" title="它不好用的地方"></a>它不好用的地方</h2><ul>
+<li>只列当前页面已经加载的 GIF。X 是懒加载，没滚到就不存在；先滚到它出现，再点「重新扫描」。</li>
+<li>只认 <code>/tweet_video/</code> 下的 GIF，普通视频不碰。</li>
+<li>X 改一次推文 DOM，扫描逻辑（<code>src/shared.js</code> 里的 <code>extractItemFromVideo</code>）可能就要跟着改。</li>
+<li>要求 Chrome &#x2F; Edge 116+（<code>offscreen.hasDocument()</code> 需要这个版本），Firefox 和 Safari 没测，也没打包。</li>
+<li>内置转换固定 15 fps、不抖动；要源帧率、要更多编码控制，还是用仓库里的 ffmpeg 脚本。</li>
+<li>仓库有 22 项 Node 单测、语法检查和 CI，但真网页的 DOM 说变就变；这类工具本来就得跟着改。</li>
+<li>下载媒体可能涉及版权和 X 的使用条款，存你自己有权使用的内容。</li>
+</ul>
+<p>写这篇的时候我最大的感受是：以后再看到「X 上的 GIF 怎么保存」，先别急着录屏，先看看它到底发了个什么文件。原文件本来就在那儿，只是换了个壳。</p>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><p>[1] lizhichao. X-GIF-Extraction[CP&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/coderirse/X-GIF-Extraction">https://github.com/coderirse/X-GIF-Extraction</a>. MIT.<br>[2] qq15725. modern-gif[CP&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/qq15725/modern-gif">https://github.com/qq15725/modern-gif</a>. MIT.<br>[3] FFmpeg. FFmpeg[CP&#x2F;OL]. <a target="_blank" rel="noopener" href="https://ffmpeg.org/">https://ffmpeg.org/</a>.<br>[4] FxEmbed. FxEmbed &#x2F; fxtwitter API[EB&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/FxEmbed/FxEmbed">https://github.com/FxEmbed/FxEmbed</a>.</p>
+<a class="btn-beautify " target="_blank" rel="noopener" href="https://github.com/coderirse/X-GIF-Extraction" title="查看源码"><i class="fab fa-github"></i><span>查看源码</span></a>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://caeamer.com">lizhichao</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://caeamer.com/2027/01/01/x-gif-extractor/">https://caeamer.com/2027/01/01/x-gif-extractor/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://caeamer.com" target="_blank">lizhichao</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/JavaScript/">JavaScript</a><a class="post-meta__tags" href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95/">浏览器扩展</a><a class="post-meta__tags" href="/tags/Chrome/">Chrome</a><a class="post-meta__tags" href="/tags/GIF/">GIF</a><a class="post-meta__tags" href="/tags/%E9%9A%90%E7%A7%81/">隐私</a></div><div class="post-share"><div class="social-share" data-image="/img/touxiang.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2027/01/01/mooc-right-click-unlocker/" title="mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v1.2.0） · 角色：独立开发 · 代码：公开 · 最后更新：2026-12   在中国大学 MOOC 的讨论区、SPOC 评分页、测验列表里，有时候只是想复制一段说明，右键却弹出「禁止使用右键」，按 Ctrl+C 又弹出「禁止复制」，甚至文字都划不中。一次两次还能忍，次数多了就很烦。 所以我做了个很小的 Chrome 扩展，把浏览器自己的右键菜单、划选和复制快捷键还回来。它不改页面正文，不碰答案和成绩，也不联网；考试和答题页面还是按课程规则来，别拿它当作弊工具。 图 1：扩展图标——蓝紫渐变圆角方块上的白色开口挂锁。出处：项目仓库（MIT）[1]。 页面是怎么把右键吃...</div></div></div></a><a class="pagination-related" href="/2027/01/01/lingua-ai/" title="LinguaAI — 把翻译贴回你正在读的那句话旁边"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">LinguaAI — 把翻译贴回你正在读的那句话旁边</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v0.1.0） · 角色：独立开发 · 代码：公开（MIT） · 最后更新：2026-12   看英文长文时，最烦的往往不是生词本身，是那个来回切窗口的动作：选中一句话，复制，切到 AI，粘贴，再补一句“这段话是在讲什么”；等答案回来，阅读节奏已经断了。 LinguaAI 想干的事很窄：把翻译和追问放回你正在读的那句话旁边。它是 Chrome 的 Manifest V3 扩展，自带 API Key，没有账号、没有代理服务器、没有统计 SDK；设置、翻译缓存和 Key 都只在本机的 chrome.storage.local 里。接口上支持 OpenAI 兼容服务（含 Deep...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2027/01/01/mooc-right-click-unlocker/" title="mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v1.2.0） · 角色：独立开发 · 代码：公开 · 最后更新：2026-12   在中国大学 MOOC 的讨论区、SPOC 评分页、测验列表里，有时候只是想复制一段说明，右键却弹出「禁止使用右键」，按 Ctrl+C 又弹出「禁止复制」，甚至文字都划不中。一次两次还能忍，次数多了就很烦。 所以我做了个很小的 Chrome 扩展，把浏览器自己的右键菜单、划选和复制快捷键还回来。它不改页面正文，不碰答案和成绩，也不联网；考试和答题页面还是按课程规则来，别拿它当作弊工具。 图 1：扩展图标——蓝紫渐变圆角方块上的白色开口挂锁。出处：项目仓库（MIT）[1]。 页面是怎么把右键吃...</div></div></div></a><a class="pagination-related" href="/2027/01/01/lingua-ai/" title="LinguaAI — 把翻译贴回你正在读的那句话旁边"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">LinguaAI — 把翻译贴回你正在读的那句话旁边</div></div><div class="info-2"><div class="info-item-1">状态：维护中（v0.1.0） · 角色：独立开发 · 代码：公开（MIT） · 最后更新：2026-12   看英文长文时，最烦的往往不是生词本身，是那个来回切窗口的动作：选中一句话，复制，切到 AI，粘贴，再补一句“这段话是在讲什么”；等答案回来，阅读节奏已经断了。 LinguaAI 想干的事很窄：把翻译和追问放回你正在读的那句话旁边。它是 Chrome 的 Manifest V3 扩展，自带 API Key，没有账号、没有代理服务器、没有统计 SDK；设置、翻译缓存和 Key 都只在本机的 chrome.storage.local 里。接口上支持 OpenAI 兼容服务（含 Deep...</div></div></div></a><a class="pagination-related" href="/2026/08/29/trailmap/" title="Trailmap — 我的足迹地图"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-29</div><div class="info-item-2">Trailmap — 我的足迹地图</div></div><div class="info-2"><div class="info-item-1">状态：维护中 · 角色：独立开发 · 代码：公开 · 最后更新：2026-10   项目概述Trailmap 是一个交互式个人旅行地图，用 Leaflet.js 构建，记录每一段旅程的照片与故事。增删地点只需要改一个 locations.json 数据文件，推送即通过 GitHub Actions 自动部署到 GitHub Pages。 Leaflet Vite Globe.GL 数据驱动  关键特性 交互式地图：发光标记点，hover 放大，点击聚焦并展示详情 旅行故事：左侧导航列表展示地点、日期、标签与描述（移动端为底部抽屉） 照片画廊：侧栏两列网格，点击 Lightbox 全屏查看...</div></div></div></a><a class="pagination-related" href="/2026/07/12/showwe-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E7%A4%BE%E5%8C%BA%E5%B9%B3%E5%8F%B0/" title="ShowWe — 微信小程序社区平台"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-12</div><div class="info-item-2">ShowWe — 微信小程序社区平台</div></div><div class="info-2"><div class="info-item-1">状态：维护中 · 角色：独立开发 · 代码：未开源 · 最后更新：2026-10   项目概述ShowWe 是一个基于微信云开发构建的社区&#x2F;社交小程序，v1.1.0。用户登录后可发布帖子（图片+文件附件）、评论点赞、私信聊天，拥有通知系统和个性化主页。 微信小程序 云开发 JavaScript  核心功能 帖子系统：富文本 + 最多9张图片 + 5个文件附件，6种分类，自动提取 #标签# 社交互动：评论&#x2F;点赞（乐观 UI + 原子数据库操作）、浏览量去重追踪 私信聊天：一对一文本+图片消息，未读计数红点徽章 通知系统：点赞&#x2F;评论通知，TabBar 红点汇总 ...</div></div></div></a><a class="pagination-related" href="/2027/01/01/bilibili-ad-block/" title="BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上</div></div><div class="info-2"><div class="info-item-1">状态：本地可用（非官方复现，仅本地研究） · 角色：上游源码恢复 + 本地后端适配（非原作者） · 代码：未公开分发 · 最后更新：2026-12   先说不好的消息：BilibiliSponsorBlock 不是我写的。它原本是 hanydd 维护的 B 站空降助手[1]，停更后原仓库只留下一纸公告，作者也明确请求不要再二次分发或传播。完整可构建的 0.18.0 工作树来自 etherfun 的公开镜像[2]；再往上，最初的灵感来自 ajayyy 的 SponsorBlock[3]。这篇不会放安装包、下载按钮或公开仓库地址，也不建议别人照着去传播源码。 那为什么还写？因为官方服务停掉以...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lizhichao</div><div class="author-info-description">USTB · Android 工具 / AI Agent<br><i class="fas fa-envelope"></i> caeamer@163.com<br><i class="fab fa-qq"></i> 87452310</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/coderirse"><i class="fab fa-github"></i><span>关注我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/coderirse" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:caeamer@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这里记录 Android 工具、AI Agent 和 AI 时代的一些思考。项目与开源观察见项目页。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#X-%E7%9A%84-GIF-%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">X 的 GIF 到底是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E4%B8%AA%E6%A0%BC%E5%BC%8F%EF%BC%8C%E4%B8%89%E7%A7%8D%E9%80%89%E6%B3%95"><span class="toc-number">2.</span> <span class="toc-text">两个格式，三种选法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B2%A1%E5%A1%9E-ffmpeg"><span class="toc-number">3.</span> <span class="toc-text">为什么没塞 ffmpeg</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C%E5%92%8C%E9%9A%90%E7%A7%81"><span class="toc-number">4.</span> <span class="toc-text">安全边界和隐私</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E4%B8%8D%E5%A5%BD%E7%94%A8%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-number">5.</span> <span class="toc-text">它不好用的地方</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE"><span class="toc-number">6.</span> <span class="toc-text">参考文献</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/knight-errant/" title="knight-errant — 先写测试，再调手感：一个俯视角 Roguelike 原型">knight-errant — 先写测试，再调手感：一个俯视角 Roguelike 原型</a><time datetime="2026-12-31T16:00:07.000Z" title="发表于 2027-01-01 00:00:07">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/dsh-app/" title="dsh_app — 把家里的 DeepSeek Harness 装进手机，不经过云服务器">dsh_app — 把家里的 DeepSeek Harness 装进手机，不经过云服务器</a><time datetime="2026-12-31T16:00:06.000Z" title="发表于 2027-01-01 00:00:06">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/bilibili-ad-block/" title="BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上">BilibiliSponsorBlock 0.18.0 本地复活：把停更的扩展接到自己的后端上</a><time datetime="2026-12-31T16:00:05.000Z" title="发表于 2027-01-01 00:00:05">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/mooc-right-click-unlocker/" title="mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来">mooc-right-click-unlocker — 把 MOOC 页面抢走的右键、划选和复制拿回来</a><time datetime="2026-12-31T16:00:04.000Z" title="发表于 2027-01-01 00:00:04">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2027/01/01/x-gif-extractor/" title="X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下">X-GIF-Extraction — X 的 GIF 其实是 MP4，干脆把原文件和真 GIF 都留下</a><time datetime="2026-12-31T16:00:03.000Z" title="发表于 2027-01-01 00:00:03">2027-01-01</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"></div><div class="footer_custom_text">Copyright &copy; 2027 caeamer. All rights reserved.<br>Keep moving, keep building.</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=20261227"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/visitor-stats.js"></script><script defer src="/js/lang-switcher.js?v=20261111"></script></div></body></html>

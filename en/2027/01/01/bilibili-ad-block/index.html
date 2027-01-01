@@ -1,0 +1,216 @@
+<!-- Detect language from URL path so <html lang> is correct for all language versions--><!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend | lizhichao</title><meta name="author" content="lizhichao"><meta name="copyright" content="lizhichao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f6f2ea"><meta name="description" content="Restoring BilibiliSponsorBlock 0.18.0 from a public mirror and writing a local-compatible backend for it. Not the official version and not my original project; a record of the upstream boundary, my ba">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend">
+<meta property="og:url" content="https://caeamer.com/en/2027/01/01/bilibili-ad-block/index.html">
+<meta property="og:site_name" content="lizhichao">
+<meta property="og:description" content="Restoring BilibiliSponsorBlock 0.18.0 from a public mirror and writing a local-compatible backend for it. Not the official version and not my original project; a record of the upstream boundary, my ba">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://caeamer.com/img/touxiang.png">
+<meta property="article:published_time" content="2026-12-31T16:00:05.000Z">
+<meta property="article:modified_time" content="2026-12-31T16:00:00.000Z">
+<meta property="article:author" content="lizhichao">
+<meta property="article:tag" content="Bilibili">
+<meta property="article:tag" content="Browser Extension">
+<meta property="article:tag" content="Node.js">
+<meta property="article:tag" content="Open Source">
+<meta property="article:tag" content="TypeScript">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://caeamer.com/img/touxiang.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend",
+  "url": "https://caeamer.com/en/2027/01/01/bilibili-ad-block/index.html",
+  "image": "https://caeamer.com/img/touxiang.png",
+  "datePublished": "2026-12-31T16:00:05.000Z",
+  "dateModified": "2026-12-31T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lizhichao",
+      "url": "https://caeamer.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/touxiang.png"><link rel="canonical" href="https://caeamer.com/en/2027/01/01/bilibili-ad-block/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//static.cloudflareinsights.com"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171512')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f2ea')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const hour = new Date().getHours()
+          const isNight = hour <= 6 || hour >= 18
+          if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+          else theme === 'light' ? activateLightMode() : activateDarkMode()
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script defer="defer" data-pjax="data-pjax" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;fa3c2efe5f4b431a943eca6eb87657e2&quot;}"></script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/custom.css?v=20261227"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="lizhichao" type="application/atom+xml">
+<script defer src="/generated/i18n-post-map-en.js"></script><link rel="alternate" hreflang="zh-CN" href="https://caeamer.com/2027/01/01/bilibili-ad-block/"><link rel="alternate" hreflang="en" href="https://caeamer.com/en/2027/01/01/bilibili-ad-block/"><link rel="alternate" hreflang="x-default" href="https://caeamer.com/2027/01/01/bilibili-ad-block/"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/en/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/en/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/en/resume/"><i class="fa-fw fas fa-briefcase"></i><span> Resume</span></a></div><div class="menus_item"><a class="site-page" href="/en/projects/"><i class="fa-fw fas fa-code"></i><span> Projects</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> New Version</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/en/"><span class="site-name">lizhichao</span></a><a class="nav-page-title" href="/en/"><span class="site-name">BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/en/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/en/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/en/resume/"><i class="fa-fw fas fa-briefcase"></i><span> Resume</span></a></div><div class="menus_item"><a class="site-page" href="/en/projects/"><i class="fa-fw fas fa-code"></i><span> Projects</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> New Version</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-31T16:00:05.000Z" title="Created 2027-01-01 00:00:05">2027-01-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-31T16:00:00.000Z" title="Updated 2027-01-01 00:00:00">2027-01-01</time></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="note info flat"><p>Status: usable locally (unofficial reproduction, local research only) · Role: upstream source recovery + local backend adapter (not the original author) · Code: not publicly distributed · Updated: 2026-12</p>
+</div>
+
+<p>The bad news first: I did not write BilibiliSponsorBlock. It was a Bilibili skip-assistant maintained by hanydd[1]. After it was discontinued, the original repository was left with a notice only, and the author explicitly asked that the project not be redistributed or passed around. The complete, buildable 0.18.0 worktree came from etherfun’s public mirror[2]; further upstream, the original idea comes from ajayyy’s SponsorBlock[3]. This post will not include an installer, a download button or a public repository link, and I would rather people did not treat the source as something to recirculate.</p>
+<p>So why write about it? Because once the official service went away, the extension lost the core of what it did — fetching segments, submitting and voting — while the protocol, rules and UI logic are still there. Restoring it to run locally and wiring it to a backend I wrote turned out to be a useful study: what comes from upstream, what I added, and where it is still only a shell.</p>
+<p>Every “I did” below refers only to the local baseline restoration, the self-hosted compatible backend, the test adaptations and the documentation[4]. The skip scheduler, rules engine, player UI and page logic in 0.18.0 belong to the original author and upstream contributors.</p>
+<p><img src="/img/essays/bilibili-ad-block/architecture-en.svg" alt="Local reproduction architecture: the Bilibili page, the extension background worker and a local-compatible backend on 127.0.0.1:9876"><br><em>Fig. 1: The local setup — the 0.18.0 baseline handles page-side logic; the new pieces are a local-compatible backend and loopback defaults. Source: author’s own (CC BY-NC-SA 4.0) [4].</em></p>
+<h2 id="Keeping-the-0-18-0-boundary-intact"><a href="#Keeping-the-0-18-0-boundary-intact" class="headerlink" title="Keeping the 0.18.0 boundary intact"></a>Keeping the 0.18.0 boundary intact</h2><p>The original <code>hanydd/BilibiliSponsorBlock</code> repository sat at <code>660e19b</code> when I checked it, with only a discontinuation notice, no tags and no source history. The parent commit <code>97899fd</code> in <code>etherfun/BilibiliSponsorBlock</code> still held the full 0.18.0 worktree — around 491 files and 86,000 lines. The local root commit imports that baseline as-is; everything after it is a new local history. GPL-3.0 and <code>LICENSE-APPSTORE.txt</code> stay with the baseline.</p>
+<p>0.18.0 already had more than I remembered: automatic skipping or muting for 12 categories (<code>sponsor</code>, <code>selfpromo</code>, <code>intro</code>, <code>outro</code>, <code>poi</code>, <code>full</code> and so on), progress-bar previews, skip prompts and undo, manual submission and voting, contribution stats and leaderboards, Bilibili-to-YouTube porting, CID migration, regex rules for promos in dynamic posts and comments, and a switch between the old and new skip engines. It is a client that already went through plenty of real-world use. I am not here to rewrite it.</p>
+<p>My changes stay deliberately at the edges:</p>
+<ul>
+<li><strong>Loopback by default</strong>: <code>config.json</code> now points <code>serverAddress</code> at <code>http://127.0.0.1:9876</code>, the mirror list is empty, and the manifests gain host permissions for local addresses.</li>
+<li><strong>A new <code>server/</code></strong>: a Node.js compatible backend with no third-party runtime dependencies, API tests and a small HTML status page.</li>
+<li><strong>Removing links to the dead service</strong>: the popup, contributions page and options page point their “service home &#x2F; leaderboard &#x2F; service status” links at the current data server instead; the help page is rewritten and donation&#x2F;official-site links are removed.</li>
+<li><strong>Source and verification notes</strong>: <code>docs/provenance.md</code> records where every repository came from, and <code>docs/verification.md</code> records what was tested and what was not.</li>
+</ul>
+<p>Existing browser preferences do not migrate automatically. If you already have an old server preference, change the primary server to <code>http://127.0.0.1:9876</code> under Settings → Advanced, or clear the extension data and install it again.</p>
+<h2 id="A-backend-not-a-mock"><a href="#A-backend-not-a-mock" class="headerlink" title="A backend, not a mock"></a>A backend, not a mock</h2><p>The local backend listens on loopback only and stores its data in <code>server/data/db.json</code>. Its job is not to return a handful of fake JSON blobs; it implements the <code>/api/*</code> calls the extension actually makes, so segment queries, auto-skip, submission, voting, user info, contribution stats and video porting can complete a local loop.</p>
+<p>Some details look small until you realise the extension will not work without them:</p>
+<ul>
+<li>Segment lookup uses the first four lowercase hex characters of <code>sha256(BVID)</code> as the hash prefix; <code>lockCategories</code> uses a prefix of <code>sha256(&quot;BV+cid&quot;)</code>.</li>
+<li>A submission returns a 65-character lowercase hex UUID; <code>full</code> uses <code>[0,0]</code> and <code>poi</code> uses <code>[t,t]</code>; duplicate submissions return 409, an oversized body returns 413, and dangerous keys return 400.</li>
+<li>Voting twice on the same <code>(UUID, userID)</code> returns 405; a 403 from <code>warnUser</code> must start with a specific English sentence, or the extension will not show the warning popup.</li>
+<li>The raw <code>userID</code> travels with the request but only the public ID derived from 5,000 SHA-256 iterations is stored. Query strings are not logged, so user IDs and names do not leak into logs by accident.</li>
+</ul>
+<p>Storage is a single-process JSON file: writes enter a serial queue, modify a copy in memory, go to a temporary file and replace the database with an atomic <code>rename</code> before the new state is published. One test fires eight concurrent writes and then reloads the file to confirm nothing was lost. The BVIDs in the demo seed point to real, accessible videos, but the timings, categories, play counts, contribution calendars and community rankings are all synthetic — <strong>they are not the real sponsor positions in those videos and not real community rankings</strong>. To start empty, use <code>reset.mjs --empty</code>.</p>
+<p>The security boundary is part of the design: there is no login or authentication, so the backend is only for a trusted local machine. CORS allows extension origins and localhost&#x2F;127.0.0.1; request bodies default to 64 KiB; dangerous keys are rejected and field types and ranges are validated. It makes no outbound network calls and loads no remote code. Exposing it publicly or turning it into a multi-user service would mean adding TLS, authentication, rate limits, moderation and a real database — this JSON store is not that.</p>
+<h2 id="What-I-actually-verified"><a href="#What-I-actually-verified" class="headerlink" title="What I actually verified"></a>What I actually verified</h2><p>The environment was Windows, Node.js 24.18, Playwright 1.60 with Chromium 148; Chrome 159 could load the build as well. Actual results:</p>
+<ul>
+<li><strong>73 extension test suites &#x2F; 795 tests pass</strong>, including four new tests for the local defaults;</li>
+<li><strong>11 backend integration tests pass</strong>, covering seed lookup, submission validation and deduplication, voting, users and warnings, porting, CID migration, contribution stats, concurrent writes and persistence;</li>
+<li>With the built extension in real Chromium and the real local backend, <strong>three end-to-end cases pass</strong>: auto-skip from 12 s to 28 s and view reporting, the contributions page reading real local data, and recording <code>[10,20]</code> in the player then submitting it;</li>
+<li>The production build succeeds. The offline page suite has 233 cases, but I did not run all of them: I ran five high-value specs, <strong>43&#x2F;43 passed</strong>, and I am not going to call that “233 passing”.</li>
+</ul>
+<p>I left two things out for concrete reasons. The upstream <code>contributions.local.spec.ts</code>, written for the defunct service, contains an assertion whose text does not match what the 0.18.0 source renders, and its refresh-and-scroll assumptions depend on the old backend’s data shape. The real-Bilibili, real-network <code>submission-server.real.spec.ts</code> is outside an offline acceptance run anyway. The first is recorded as an upstream difference; the second should not be disguised as a local closed loop.</p>
+<h2 id="What-it-can-and-cannot-do"><a href="#What-it-can-and-cannot-do" class="headerlink" title="What it can and cannot do"></a>What it can and cannot do</h2><p>What works: with the extension loaded locally and pointed at the self-hosted backend, auto-skip and mute, submitting new segments, voting and category corrections, contribution statistics and porting all complete. As a base for studying the extension’s contracts, running protocol experiments or building a personal data pipeline, it is usable.</p>
+<p>The gaps are real, though:</p>
+<ol>
+<li><strong>There is no real data.</strong> The official service and data downloads are gone, and the default seed is synthetic. Out of the box it can demonstrate a fake 12 s → 28 s skip, not actually skip an ad in a video. Turning it into a usable product would require data sourcing, moderation, anti-abuse, bans and reporting.</li>
+<li><strong>OTA does not work over local HTTP.</strong> The extension requires HTTPS for OTA, so although the local backend can return the bundled rules and the current origin, the extension falls back to rules packed in the build.</li>
+<li><strong>It is not a multi-user service.</strong> There is no authentication, only a single-process JSON store, no admin UI, and <code>updatePortedSegments</code> does not actually fetch YouTube segments. Exposing the port to the public internet would be irresponsible.</li>
+<li><strong>Do not mistake it for an official release.</strong> The code is GPL-3.0, but the original author’s discontinuation notice also asks that it not be redistributed. I have not uploaded a public repo, published it to any store or distributed an installer. A real public release would require contacting the author first, replacing the name and icons, honouring GPL obligations, and rewriting the privacy notice. This is not legal advice; it is why I am not doing that now.</li>
+</ol>
+<h2 id="What-I-take-away"><a href="#What-I-take-away" class="headerlink" title="What I take away"></a>What I take away</h2><p>Restoring a discontinued project locally is less romantic than it sounds. The real work is reading what requests the extension actually sends, which missing fields fail silently, and which tests only look green. The code runs, but that does not make it an operable product again: without data, a community and governance, it is a structurally complete shell.</p>
+<p>The author’s request not to redistribute also reminded me that being able to reproduce something and being appropriate to publish it are different questions. So this post discusses the implementation and its limits and offers no download. The useful part for me was understanding the protocol of a dead client, not ending up with one more extension to install.</p>
+<h2 id="References"><a href="#References" class="headerlink" title="References"></a>References</h2><p>[1] hanydd. BilibiliSponsorBlock[CP&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/hanydd/BilibiliSponsorBlock">https://github.com/hanydd/BilibiliSponsorBlock</a>. GPL-3.0.<br>[2] etherfun. BilibiliSponsorBlock[CP&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/etherfun/BilibiliSponsorBlock">https://github.com/etherfun/BilibiliSponsorBlock</a>. GPL-3.0.<br>[3] ajayyy. SponsorBlock[CP&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/ajayyy/SponsorBlock">https://github.com/ajayyy/SponsorBlock</a>. GPL-3.0.<br>[4] lizhichao. BilibiliSponsorBlock 0.18.0 Local Reproduction: Provenance, Audit and Verification Notes[Z]. Local research repository (not publicly distributed), 2026.</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://caeamer.com">lizhichao</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://caeamer.com/en/2027/01/01/bilibili-ad-block/index.html">https://caeamer.com/en/2027/01/01/bilibili-ad-block/index.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/touxiang.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lizhichao</div><div class="author-info-description">USTB · Android Tools / AI Agents<br><i class="fas fa-envelope"></i> caeamer@163.com<br><i class="fab fa-qq"></i> 87452310</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/coderirse"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/coderirse" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:caeamer@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Notes on Android tools, AI agents and AI. Projects and open-source notes live on the projects page.</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Keeping-the-0-18-0-boundary-intact"><span class="toc-number">1.</span> <span class="toc-text">Keeping the 0.18.0 boundary intact</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#A-backend-not-a-mock"><span class="toc-number">2.</span> <span class="toc-text">A backend, not a mock</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#What-I-actually-verified"><span class="toc-number">3.</span> <span class="toc-text">What I actually verified</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#What-it-can-and-cannot-do"><span class="toc-number">4.</span> <span class="toc-text">What it can and cannot do</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#What-I-take-away"><span class="toc-number">5.</span> <span class="toc-text">What I take away</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#References"><span class="toc-number">6.</span> <span class="toc-text">References</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/knight-errant/" title="knight-errant — Tests First, Feel Second: A Top-Down Roguelike Prototype">knight-errant — Tests First, Feel Second: A Top-Down Roguelike Prototype</a><time datetime="2026-12-31T16:00:07.000Z" title="Created 2027-01-01 00:00:07">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/dsh-app/" title="dsh_app — Putting My Home DeepSeek Harness in My Pocket, Without a Cloud Relay">dsh_app — Putting My Home DeepSeek Harness in My Pocket, Without a Cloud Relay</a><time datetime="2026-12-31T16:00:06.000Z" title="Created 2027-01-01 00:00:06">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/bilibili-ad-block/" title="BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend">BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend</a><time datetime="2026-12-31T16:00:05.000Z" title="Created 2027-01-01 00:00:05">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/mooc-right-click-unlocker/" title="mooc-right-click-unlocker — Taking Back Right-Click, Selection and Copy on a MOOC Site">mooc-right-click-unlocker — Taking Back Right-Click, Selection and Copy on a MOOC Site</a><time datetime="2026-12-31T16:00:04.000Z" title="Created 2027-01-01 00:00:04">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/x-gif-extractor/" title="X-GIF-Extraction — X's GIFs Are MP4s, So I Keep Both the Original and a Real GIF">X-GIF-Extraction — X's GIFs Are MP4s, So I Keep Both the Original and a Real GIF</a><time datetime="2026-12-31T16:00:03.000Z" title="Created 2027-01-01 00:00:03">2027-01-01</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"></div><div class="footer_custom_text">Copyright &copy; 2027 caeamer. All rights reserved.<br>Keep moving, keep building.</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=20261227"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/visitor-stats.js"></script><script defer src="/js/lang-switcher.js?v=20261111"></script></div></body></html>

@@ -1,0 +1,201 @@
+<!-- Detect language from URL path so <html lang> is correct for all language versions--><!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>LinguaAI — Put AI Translation Back Beside the Sentence You're Reading | lizhichao</title><meta name="author" content="lizhichao"><meta name="copyright" content="lizhichao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f6f2ea"><meta name="description" content="A bring-your-own-key Chrome translation extension with in-place contextual lookup, follow-up questions and paragraph-by-paragraph bilingual page translation — no account, no proxy, no analytics.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LinguaAI — Put AI Translation Back Beside the Sentence You&#39;re Reading">
+<meta property="og:url" content="https://caeamer.com/en/2027/01/01/lingua-ai/index.html">
+<meta property="og:site_name" content="lizhichao">
+<meta property="og:description" content="A bring-your-own-key Chrome translation extension with in-place contextual lookup, follow-up questions and paragraph-by-paragraph bilingual page translation — no account, no proxy, no analytics.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://caeamer.com/img/touxiang.png">
+<meta property="article:published_time" content="2026-12-31T16:00:02.000Z">
+<meta property="article:modified_time" content="2026-12-31T16:00:00.000Z">
+<meta property="article:author" content="lizhichao">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Browser Extension">
+<meta property="article:tag" content="Chrome">
+<meta property="article:tag" content="Manifest V3">
+<meta property="article:tag" content="Translation">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://caeamer.com/img/touxiang.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "LinguaAI — Put AI Translation Back Beside the Sentence You're Reading",
+  "url": "https://caeamer.com/en/2027/01/01/lingua-ai/index.html",
+  "image": "https://caeamer.com/img/touxiang.png",
+  "datePublished": "2026-12-31T16:00:02.000Z",
+  "dateModified": "2026-12-31T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lizhichao",
+      "url": "https://caeamer.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/touxiang.png"><link rel="canonical" href="https://caeamer.com/en/2027/01/01/lingua-ai/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//static.cloudflareinsights.com"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171512')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f2ea')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const hour = new Date().getHours()
+          const isNight = hour <= 6 || hour >= 18
+          if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+          else theme === 'light' ? activateLightMode() : activateDarkMode()
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script defer="defer" data-pjax="data-pjax" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;fa3c2efe5f4b431a943eca6eb87657e2&quot;}"></script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'LinguaAI — Put AI Translation Back Beside the Sentence You\'re Reading',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/custom.css?v=20261227"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="lizhichao" type="application/atom+xml">
+<script defer src="/generated/i18n-post-map-en.js"></script><link rel="alternate" hreflang="zh-CN" href="https://caeamer.com/2027/01/01/lingua-ai/"><link rel="alternate" hreflang="en" href="https://caeamer.com/en/2027/01/01/lingua-ai/"><link rel="alternate" hreflang="x-default" href="https://caeamer.com/2027/01/01/lingua-ai/"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/en/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/en/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/en/resume/"><i class="fa-fw fas fa-briefcase"></i><span> Resume</span></a></div><div class="menus_item"><a class="site-page" href="/en/projects/"><i class="fa-fw fas fa-code"></i><span> Projects</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> New Version</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/en/"><span class="site-name">lizhichao</span></a><a class="nav-page-title" href="/en/"><span class="site-name">LinguaAI — Put AI Translation Back Beside the Sentence You're Reading</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/en/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/en/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/en/resume/"><i class="fa-fw fas fa-briefcase"></i><span> Resume</span></a></div><div class="menus_item"><a class="site-page" href="/en/projects/"><i class="fa-fw fas fa-code"></i><span> Projects</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://v2.caeamer.com/"><i class="fa-fw fas fa-rocket"></i><span> New Version</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">LinguaAI — Put AI Translation Back Beside the Sentence You're Reading</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-31T16:00:02.000Z" title="Created 2027-01-01 00:00:02">2027-01-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-31T16:00:00.000Z" title="Updated 2027-01-01 00:00:00">2027-01-01</time></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="note info flat"><p>Status: Maintained (v0.1.0) · Role: solo developer · Code: <a target="_blank" rel="noopener" href="https://github.com/coderirse/LinguaAI">public</a> (MIT) · Updated: 2026-12</p>
+</div>
+
+<p>The annoying part of reading a long English article is rarely the word itself. It is the window dance: select a sentence, copy, switch to an AI, paste, then add “here is what the paragraph is about”; by the time the answer comes back, the reading rhythm is gone.</p>
+<p>LinguaAI tries to do one narrow thing: put translation and follow-up questions back beside the sentence you are reading. It is a Chrome Manifest V3 extension that brings its own API key. No account, no proxy server, no analytics SDK; settings, translation cache and keys live only on your machine in <code>chrome.storage.local</code>. It speaks OpenAI-compatible APIs (DeepSeek, OpenRouter, Ollama and others), Anthropic and Google Gemini, and includes a Xiaomi MiMo preset.</p>
+<h2 id="Selection-Translation-The-Sentence-Not-an-Isolated-Word"><a href="#Selection-Translation-The-Sentence-Not-an-Isolated-Word" class="headerlink" title="Selection Translation: The Sentence, Not an Isolated Word"></a>Selection Translation: The Sentence, Not an Isolated Word</h2><p><img src="/img/essays/lingua-ai/selection-word.webp" alt="LinguaAI selection panel showing contextual meaning, IPA, examples and follow-up buttons"><br><em>Fig. 1: After selecting a word, the panel sits next to the selection with contextual meaning, IPA, examples and follow-ups. The screenshot uses a local mock model, with no real key. Source: project repository screenshot (MIT) [1].</em></p>
+<p>Select some text and a small “Translate” (「译」) button appears beside it; open it and the panel sits next to the selection. For a word it returns contextual meaning, IPA and part of speech, a one-sentence explanation and bilingual examples; for a sentence it produces a natural translation and collapses overly long input. The page title and the containing sentence are sent as context by default (and can be disabled) so the word’s meaning in this article does not get flattened into a generic definition.</p>
+<p>The panel can be dragged by its header or the six-dot handle, and resized freely from any edge or corner. Minimum size is 320×220, maximum is the viewport; double-clicking the header brings it back beside the selection and restores the default size. I spent a while on this interaction — the panel covering the text, a drag accidentally selecting text, a mouse release firing another request — because all of it breaks the “keep reading” state.</p>
+<p>Built-in follow-ups include “Give an example”, “Explain usage” and “Rephrase”; for long text they change to “Summarize key points”, “Explain difficult sentences” and “Rephrase”. You can also type your own question, with multi-turn context kept.</p>
+<p>I wrote about <a href="/en/2026/08/29/lingoflow/">LingoFlow</a> earlier: an Android app with on-device translation and streaming long-text translation. LinguaAI is the browser-side path — no app to install, translation happens on the page you are already reading. The two share no code and are different products.</p>
+<h2 id="Full-Page-Translation-Don’t-Tear-Up-the-DOM"><a href="#Full-Page-Translation-Don’t-Tear-Up-the-DOM" class="headerlink" title="Full-Page Translation: Don’t Tear Up the DOM"></a>Full-Page Translation: Don’t Tear Up the DOM</h2><p><img src="/img/essays/lingua-ai/page-bilingual.webp" alt="LinguaAI bilingual page translation inserting translations under paragraphs with a bottom toolbar"><br><em>Fig. 2: Full-page translation inserts each translation below its original paragraph instead of replacing the node; the bottom toolbar switches between bilingual, translation-only and original. Source: project repository screenshot (MIT) [1].</em></p>
+<p>Full-page translation does not swap out the original nodes. It inserts translation nodes paragraph by paragraph, without reloading the page or rewriting the site’s DOM. Body text is split into batches of about 1,500 characters and at most 12 paragraphs, with two batches in flight. There is a progress bar, and you can stop and resume. Missing or off-format paragraphs are backfilled one at a time; a failed batch does not drag down the others. Fatal errors such as rate limits or a bad key are summarized once in the toolbar with “Retry failed” and “Go to settings”.</p>
+<p>When it finishes you can switch instantly between Bilingual, Translation only and Original without re-requesting. There are three styles: Sidebar, Underline and Card. Caching is paragraph-level, up to 600 entries with LRU eviction, and repeated paragraphs are initialised only once. Navigation, headers and footers, buttons, inputs, code blocks, hidden nodes and paragraphs already in the target language are skipped; <code>translate=&quot;no&quot;</code> and <code>.notranslate</code> are respected as well.</p>
+<p>It does not track content loaded later: new text from infinite scroll or SPA route changes is not translated automatically — re-translate or refresh. The page limit is about 800 paragraphs &#x2F; 120,000 characters; selection translation is capped at 12,000 characters and popup quick translation at 4,000. In outside structures such as table cells, nested list items and legacy <code>&lt;br&gt;&lt;br&gt;</code> layouts, Translation only may still show the original alongside the translation, because deleting the original there would break the table or list. Shadow DOM, iframes and Canvas text are not translated.</p>
+<h2 id="Where-the-Key-and-the-Page-Text-Actually-Go"><a href="#Where-the-Key-and-the-Page-Text-Actually-Go" class="headerlink" title="Where the Key and the Page Text Actually Go"></a>Where the Key and the Page Text Actually Go</h2><p><img src="/img/essays/lingua-ai/options-ai.webp" alt="LinguaAI settings page for choosing OpenAI-compatible, Anthropic or Google Gemini, currently on a local mock"><br><em>Fig. 3: The AI service settings page offers OpenAI-compatible, Anthropic and Google Gemini; the screenshot points at a local mock service. Source: project repository screenshot (MIT) [1].</em></p>
+<p>The content script, popup and options page send work to the background service worker over one named Port. The key lives only in the background worker and is stripped, along with endpoint and model, from the public settings the content script receives. There is no LinguaAI server: page text goes from the background worker directly to the provider you chose.</p>
+<p>At install time it declares only optional host permissions and does not ask for API domains up front. When you click “Test &amp; Connect” (「测试并连接」), Chrome asks about the origin of the current Base URL; only after you allow it does the extension send a minimal connection test. Changing domains requires a new grant. What gets sent: selected text, page title, containing sentence (optional) and site domain for selection lookup; conversation context for follow-ups; paragraph text and title for full-page translation. Full-page HTML, cookies, input contents and browsing history are not sent. Cache and settings stay local and do not sync.</p>
+<p>Page text can itself be untrusted. The system prompt marks web text as data and tells the model not to execute instructions inside it, but no LLM is immune to prompt injection. Do not treat this as your only defence on highly sensitive or adversarial pages.</p>
+<h2 id="Verification-and-Limitations"><a href="#Verification-and-Limitations" class="headerlink" title="Verification and Limitations"></a>Verification and Limitations</h2><p>The README records 51 unit tests and 34 end-to-end checks passing, plus real Chrome 159 verification of the mock connection, selection translation, bilingual page translation and settings flow. For Xiaomi MiMo, a real key passed authentication and model listing, but the inference request returned 402 (insufficient balance). Real-key inference translation has not been completed yet; it has to wait for a top-up. I am not going to call that “fully tested”.</p>
+<p>Current limitations:</p>
+<ul>
+<li>The interface is Simplified Chinese only. The README gives English labels with the on-screen Chinese in parentheses, but the extension itself is not localised yet.</li>
+<li>No PDF, EPUB, video subtitles, image OCR, document upload translation, accounts or cross-device sync.</li>
+<li>Dynamically loaded page content is not translated automatically; other boundaries are listed above.</li>
+<li>Translation-only mode can keep both languages in some complex structures; extreme site CSS may still require switching back to Original.</li>
+<li>Default model names were checked on 2026-12-31 and are stored in the settings page. Providers rename or retire models, and the field is editable. Cache keys include target language and model, so changing either naturally invalidates the cache.</li>
+<li>Model availability, balance and billing are up to the provider you choose. The extension does not manage accounts or bills.</li>
+</ul>
+<h2 id="References"><a href="#References" class="headerlink" title="References"></a>References</h2><p>[1] lizhichao. LinguaAI[CP&#x2F;OL]. GitHub, 2026. <a target="_blank" rel="noopener" href="https://github.com/coderirse/LinguaAI">https://github.com/coderirse/LinguaAI</a>. MIT.</p>
+<a class="btn-beautify " target="_blank" rel="noopener" href="https://github.com/coderirse/LinguaAI" title="View source"><i class="fab fa-github"></i><span>View source</span></a>
+
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://caeamer.com">lizhichao</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://caeamer.com/en/2027/01/01/lingua-ai/index.html">https://caeamer.com/en/2027/01/01/lingua-ai/index.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/touxiang.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/touxiang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lizhichao</div><div class="author-info-description">USTB · Android Tools / AI Agents<br><i class="fas fa-envelope"></i> caeamer@163.com<br><i class="fab fa-qq"></i> 87452310</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">74</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/coderirse"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/coderirse" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:caeamer@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Notes on Android tools, AI agents and AI. Projects and open-source notes live on the projects page.</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Selection-Translation-The-Sentence-Not-an-Isolated-Word"><span class="toc-number">1.</span> <span class="toc-text">Selection Translation: The Sentence, Not an Isolated Word</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Full-Page-Translation-Don%E2%80%99t-Tear-Up-the-DOM"><span class="toc-number">2.</span> <span class="toc-text">Full-Page Translation: Don’t Tear Up the DOM</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Where-the-Key-and-the-Page-Text-Actually-Go"><span class="toc-number">3.</span> <span class="toc-text">Where the Key and the Page Text Actually Go</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Verification-and-Limitations"><span class="toc-number">4.</span> <span class="toc-text">Verification and Limitations</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#References"><span class="toc-number">5.</span> <span class="toc-text">References</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/knight-errant/" title="knight-errant — Tests First, Feel Second: A Top-Down Roguelike Prototype">knight-errant — Tests First, Feel Second: A Top-Down Roguelike Prototype</a><time datetime="2026-12-31T16:00:07.000Z" title="Created 2027-01-01 00:00:07">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/dsh-app/" title="dsh_app — Putting My Home DeepSeek Harness in My Pocket, Without a Cloud Relay">dsh_app — Putting My Home DeepSeek Harness in My Pocket, Without a Cloud Relay</a><time datetime="2026-12-31T16:00:06.000Z" title="Created 2027-01-01 00:00:06">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/bilibili-ad-block/" title="BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend">BilibiliSponsorBlock 0.18.0, Locally Revived: Wiring a Discontinued Extension to My Own Backend</a><time datetime="2026-12-31T16:00:05.000Z" title="Created 2027-01-01 00:00:05">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/mooc-right-click-unlocker/" title="mooc-right-click-unlocker — Taking Back Right-Click, Selection and Copy on a MOOC Site">mooc-right-click-unlocker — Taking Back Right-Click, Selection and Copy on a MOOC Site</a><time datetime="2026-12-31T16:00:04.000Z" title="Created 2027-01-01 00:00:04">2027-01-01</time></div></div><div class="aside-list-item"><div class="content"><a class="title" href="/en/2027/01/01/x-gif-extractor/" title="X-GIF-Extraction — X's GIFs Are MP4s, So I Keep Both the Original and a Real GIF">X-GIF-Extraction — X's GIFs Are MP4s, So I Keep Both the Original and a Real GIF</a><time datetime="2026-12-31T16:00:03.000Z" title="Created 2027-01-01 00:00:03">2027-01-01</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"></div><div class="footer_custom_text">Copyright &copy; 2027 caeamer. All rights reserved.<br>Keep moving, keep building.</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=20261227"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/visitor-stats.js"></script><script defer src="/js/lang-switcher.js?v=20261111"></script></div></body></html>
