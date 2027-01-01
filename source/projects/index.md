@@ -58,11 +58,21 @@ ML Kit 端侧翻译 + LLM 流式长文翻译 + 韦氏词典查词，API Key 仅�
 
 ### Reps — 课表、教务、校园网和刷题
 
-个人项目 · 维护中（1.0.6） · 独立开发 · 未开源
+个人项目 · 维护中（1.0.7） · 独立开发 · 未开源
 
 从离线刷题起步的 Android 校园工具：课表与桌面小组件、教务查询、北科大校园网流量，还有支持图文题库、云备份和多种练习模式的刷题。校园功能目前面向北科大，非学校官方应用。
 
-<p>{% post_link Reps-离线刷题App '阅读项目文章' %} · <a href="https://api.caeamer.com/downloads/reps/reps-1.0.6.apk">下载 APK</a></p>
+<p>{% post_link Reps-离线刷题App '阅读项目文章' %} · <a href="https://api.caeamer.com/downloads/reps/reps-1.0.7.apk">下载 APK</a></p>
+
+---
+
+### DSH 手机远程客户端
+
+个人项目 · 可用（v1.2） · 独立开发 · 未开源
+
+把家里的 DSH 桌面端接到手机上：扫码配对、TLS 指纹固定、局域网或 Tailscale 跨网，支持看任务、发消息、切模型和处理审批。
+
+<p>{% post_link dsh-app '阅读项目文章' %}</p>
 
 ---
 
@@ -77,6 +87,46 @@ ML Kit 端侧翻译 + LLM 流式长文翻译 + 韦氏词典查词，API Key 仅�
 ---
 
 ## 工具与小作品
+
+### WinSnap — Windows 截图与标注
+
+个人项目 · 维护中（1.1.0） · 独立开发 · 代码公开（MIT）
+
+单文件约 1.16 MiB 的 Windows 截图工具：区域/窗口截图、标注、马赛克和放大镜，支持 165Hz 高刷与快捷键冲突回退，不依赖 Electron，也不联网。
+
+<p>{% post_link win-snap '阅读项目文章' %} · <a href="https://github.com/coderirse/Win-snap">代码</a> · <a href="https://github.com/coderirse/Win-snap/releases">下载</a></p>
+
+---
+
+### LinguaAI — 贴近原文的 AI 翻译扩展
+
+个人项目 · 维护中（0.1.0） · 独立开发 · 代码公开（MIT）
+
+Chrome MV3 扩展：划词看上下文释义、整页段落级双语翻译、继续追问；自带 API Key，密钥与缓存只存本机。
+
+<p>{% post_link lingua-ai '阅读项目文章' %} · <a href="https://github.com/coderirse/LinguaAI">代码</a></p>
+
+---
+
+### X-GIF-Extraction — 保存 X 上的 GIF
+
+个人项目 · 维护中（0.2.0） · 独立开发 · 代码公开（MIT）
+
+把 X 上以静音 MP4 形式提供的 GIF 原文件存下来，也可在浏览器里本地转成真正的 GIF；严格域名白名单，不上传页面内容。
+
+<p>{% post_link x-gif-extractor '阅读项目文章' %} · <a href="https://github.com/coderirse/X-GIF-Extraction">代码</a></p>
+
+---
+
+### MOOC Right-Click Unlocker — 恢复右键与复制
+
+个人项目 · 维护中（1.2.0） · 独立开发 · 代码公开（MIT）
+
+恢复中国大学 MOOC 页面被站点拦截的右键菜单、划选和复制快捷键；零依赖、零联网，不修改页面正文。
+
+<p>{% post_link mooc-right-click-unlocker '阅读项目文章' %} · <a href="https://github.com/coderirse/mooc-right-click-unlocker">代码</a></p>
+
+---
 
 ### MemeCollector — QQ/微信表情收集
 
@@ -158,6 +208,16 @@ Android 数字内容商城的演示实现：用户系统、购物车、模拟支
 
 ---
 
+### Knight Errant — 俯视角双摇杆 Roguelike 原型
+
+个人项目 · 原型（里程碑 8） · 独立开发 · 代码公开
+
+Godot 4.7.2 原型：程序生成的 5×5 网格楼层、两阶段 BOSS、护盾与元进度、实时调参台；README 记录 211 项断言，美术来自 CC0 素材。
+
+<p>{% post_link knight-errant '阅读项目文章' %} · <a href="https://github.com/coderirse/knight-errant">代码</a></p>
+
+---
+
 ## 进行中
 
 ### 倒数日 App — 产品设计与技术选型
@@ -180,6 +240,7 @@ Android 数字内容商城的演示实现：用户系统、购物车、模拟支
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent) — 会自己攒技能的开源智能体 · {% post_link Hermes-Agent-自进化AI智能体 '阅读笔记' %}
 - [tinygrad](https://github.com/tinygrad/tinygrad) — 可以读完的深度学习框架 · {% post_link tinygrad-极简深度学习框架 '阅读笔记' %}
 - [Warp](https://github.com/warpdotdev/warp) — 把终端做成 Agent 工作台 · {% post_link warp-智能终端AI编程环境 '阅读笔记' %}
+- [BilibiliSponsorBlock](https://github.com/hanydd/BilibiliSponsorBlock) — 已停更的 B 站空降助手；我基于 0.18.0 源码做了本地复现与自托管后端（非官方、不公开分发） · {% post_link bilibili-ad-block '阅读笔记' %}
 
 ---
 

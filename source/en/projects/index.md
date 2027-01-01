@@ -58,11 +58,21 @@ Campus network tools are for personal learning only and are not affiliated with 
 
 ### Reps — Timetable, Academics, Campus Network and Quizzes
 
-Personal project · Maintained (1.0.6) · Solo · Not open source
+Personal project · Maintained (1.0.7) · Solo · Not open source
 
 An Android campus tool that began as an offline quiz app: timetable with home-screen widgets, academic queries, USTB campus network usage, plus quiz banks with images, cloud backup and several practice modes. Campus features currently target USTB; not an official university app.
 
-[Read post](/en/2026/10/23/reps-offline-quiz/) · [APK](https://api.caeamer.com/downloads/reps/reps-1.0.6.apk)
+[Read post](/en/2026/10/23/reps-offline-quiz/) · [APK](https://api.caeamer.com/downloads/reps/reps-1.0.7.apk)
+
+---
+
+### DSH Mobile Remote
+
+Personal project · Available (v1.2) · Solo · Not open source
+
+Connects the DSH desktop app at home to a phone: QR pairing, TLS pinning, LAN or Tailscale access, with sessions, messaging, model switching and approvals.
+
+[Read post](/en/2027/01/01/dsh-app/)
 
 ---
 
@@ -77,6 +87,46 @@ Translates a whole PDF inside Zotero into a layout-preserving bilingual PDF, usi
 ---
 
 ## Tools and Small Projects
+
+### WinSnap — Windows Screenshot and Annotation
+
+Personal project · Maintained (1.1.0) · Solo · Code public (MIT)
+
+A Windows screenshot tool in a single exe of about 1.16 MiB: region and window capture, annotations, mosaic and magnifier, 165Hz tuning and hotkey fallback — no Electron, no network.
+
+[Read post](/en/2027/01/01/win-snap/) · [Code](https://github.com/coderirse/Win-snap) · [Download](https://github.com/coderirse/Win-snap/releases)
+
+---
+
+### LinguaAI — AI Translation Beside the Text
+
+Personal project · Maintained (0.1.0) · Solo · Code public (MIT)
+
+A Chrome MV3 extension for selection translation with context, paragraph-by-paragraph bilingual page translation and follow-up questions. Bring your own API key; keys and cache stay on the device.
+
+[Read post](/en/2027/01/01/lingua-ai/) · [Code](https://github.com/coderirse/LinguaAI)
+
+---
+
+### X-GIF-Extraction — Save GIFs from X
+
+Personal project · Maintained (0.2.0) · Solo · Code public (MIT)
+
+Saves the original file behind a GIF on X — actually a silent MP4 — and can convert it locally to a real GIF in the browser. Strict URL allow-list; page content is never uploaded.
+
+[Read post](/en/2027/01/01/x-gif-extractor/) · [Code](https://github.com/coderirse/X-GIF-Extraction)
+
+---
+
+### MOOC Right-Click Unlocker — Restore Context Menus and Copy
+
+Personal project · Maintained (1.2.0) · Solo · Code public (MIT)
+
+Restores the context menu, text selection and copy shortcuts blocked on icourse163.org pages. Zero dependencies, no network, and it does not modify page content.
+
+[Read post](/en/2027/01/01/mooc-right-click-unlocker/) · [Code](https://github.com/coderirse/mooc-right-click-unlocker)
+
+---
 
 ### MemeCollector — QQ/WeChat Sticker Collector
 
@@ -158,6 +208,16 @@ A desktop app for my own planning, development, fitness, meals, games and backup
 
 ---
 
+### Knight Errant — Top-Down Twin-Stick Roguelike Prototype
+
+Personal project · Prototype (milestone 8) · Solo · Code public
+
+A Godot 4.7.2 prototype with procedural 5×5 grid floors, two-phase bosses, shields and meta-progression, plus an in-game tuning console. The README records 211 assertions; the art comes from CC0 assets.
+
+[Read post](/en/2027/01/01/knight-errant/) · [Code](https://github.com/coderirse/knight-errant)
+
+---
+
 ## In Progress
 
 ### Countdown App — Product and Technical Design
@@ -174,12 +234,13 @@ A countdown/count-up tool built around a home-screen widget. The PRD v0.1 and te
 
 Projects I have read or deployed — **not mine**. Each note lists the original author and repository, and focuses on the design and my own judgement.
 
-- [AI Agents Stock](https://github.com/oficcejo/aiagents-stock) — multi-agent stock analysis · [note](/en/2026/06/13/ai-agents-stock/)
-- [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) — research pipeline for Claude Code · [note](/en/2026/06/13/academic-research-skills/)
+- [AI Agents Stock](https://github.com/oficcejo/aiagents-stock) — multi-agent stock analysis · [note](/en/2026/06/14/ai-agents-stock/)
+- [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) — research pipeline for Claude Code · [note](/en/2026/06/14/academic-research-skills/)
 - [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) — a map of the Claude Code ecosystem · [note](/en/2026/07/12/awesome-claude-code/)
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) — an agent that builds its own skills · [note](/en/2026/06/13/hermes-agent/)
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) — an agent that builds its own skills · [note](/en/2026/06/14/hermes-agent/)
 - [tinygrad](https://github.com/tinygrad/tinygrad) — a deep learning framework you can read · [note](/en/2026/07/12/tinygrad/)
 - [Warp](https://github.com/warpdotdev/warp) — turning the terminal into an agent workbench · [note](/en/2026/07/12/warp-terminal/)
+- [BilibiliSponsorBlock](https://github.com/hanydd/BilibiliSponsorBlock) — a discontinued Bilibili sponsor-skipping extension; a local 0.18.0 reconstruction with a self-hosted backend (unofficial, not redistributed) · [note](/en/2027/01/01/bilibili-ad-block/)
 
 ---
 
