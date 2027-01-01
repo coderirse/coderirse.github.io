@@ -45,11 +45,11 @@ social:
   fas fa-envelope: mailto:caeamer@163.com || Email || '#4a7dbe'
 
 # 网站图标
-favicon: /img/touxiang.png
+favicon: /img/touxiang.png?v=20270101
 
 # 头像
 avatar:
-  img: /img/touxiang.png
+  img: /img/touxiang.jpg
   effect: false
 
 # 副标题 - 打字机效果
