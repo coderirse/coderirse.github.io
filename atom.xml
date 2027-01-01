@@ -79,8 +79,8 @@
     <category term="项目" scheme="https://caeamer.com/categories/%E9%A1%B9%E7%9B%AE/"/>
     <category term="工具" scheme="https://caeamer.com/tags/%E5%B7%A5%E5%85%B7/"/>
     <category term="浏览器扩展" scheme="https://caeamer.com/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95/"/>
-    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="Chrome" scheme="https://caeamer.com/tags/Chrome/"/>
+    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="隐私" scheme="https://caeamer.com/tags/%E9%9A%90%E7%A7%81/"/>
     <content>
       <![CDATA[<div class="note info flat"><p>状态：维护中（v1.2.0） · 角色：独立开发 · 代码：<a href="https://github.com/coderirse/mooc-right-click-unlocker">公开</a> · 最后更新：2026-12</p></div><p>在中国大学 MOOC 的讨论区、SPOC 评分页、测验列表里，有时候只是想复制一段说明，右键却弹出「禁止使用右键」，按 <code>Ctrl+C</code> 又弹出「禁止复制」，甚至文字都划不中。一次两次还能忍，次数多了就很烦。</p><p>所以我做了个很小的 Chrome 扩展，把浏览器自己的右键菜单、划选和复制快捷键还回来。它不改页面正文，不碰答案和成绩，也不联网；考试和答题页面还是按课程规则来，别拿它当作弊工具。</p><p><img src="/img/essays/mooc-right-click-unlocker/icon.png" alt="扩展图标：蓝紫渐变圆角方块上的白色开口挂锁"><br><em>图 1：扩展图标——蓝紫渐变圆角方块上的白色开口挂锁。出处：项目仓库（MIT）[1]。</em></p><h2 id="页面是怎么把右键吃掉的"><a href="#页面是怎么把右键吃掉的" class="headerlink" title="页面是怎么把右键吃掉的"></a>页面是怎么把右键吃掉的</h2><p>我遇到的拦截大概有这么几层：</p><ul><li>监听 <code>contextmenu</code>、<code>copy</code>、<code>cut</code>、<code>selectstart</code>，然后 <code>preventDefault()</code> 或直接返回 <code>false</code>；</li><li>监听 <code>keydown</code> &#x2F; <code>keyup</code>，把 <code>Ctrl/⌘ + C/X/A/V</code> 一起拦掉；</li><li>通过 <code>document.oncopy</code> 这类 DOM0 属性挂处理器；</li><li>用 CSS <code>user-select: none</code> 不让你选中文字。</li></ul><p>页面上的按钮和提示只是表象，真正要处理的是这些事件和样式。值得一提的是，有些页面只是不想让你复制题目或讨论，并不代表内容本身有访问限制；所以我只恢复浏览器自己的交互，不绕过登录、权限或页面数据。</p><h2 id="抢在站点脚本之前"><a href="#抢在站点脚本之前" class="headerlink" title="抢在站点脚本之前"></a>抢在站点脚本之前</h2><p>扩展的核心就一个 <code>content.js</code>，关键是<strong>执行时机和事件阶段</strong>：</p><ul><li>清单里设了 <code>run_at: document_start</code>，在站点脚本跑起来之前注册监听；</li><li><code>world: &quot;MAIN&quot;</code> 让脚本运行在页面主世界，这样才能先于站点拿到事件（这个字段要求 Chromium 111+）[2]；</li><li><code>matches</code> 是 <code>*://*.icourse163.org/*</code>，同时开了 <code>all_frames</code> 和 <code>match_about_blank</code>，覆盖同源 iframe。</li></ul><p>监听挂在 <code>window</code> 的捕获阶段，处理 <code>contextmenu</code>、<code>copy</code>、<code>cut</code>、<code>selectstart</code>，以及 <code>keydown</code> &#x2F; <code>keyup</code> 上的 <code>Ctrl/⌘ + C/X/A/V</code>（带 <code>Alt</code> 的组合不拦）。触发后只调用 <code>stopImmediatePropagation()</code>，<strong>不调用 <code>preventDefault()</code></strong>。前者让同一个目标上的后续监听器（包括站点自己的处理器）收不到事件，后者没被拦，浏览器原生的右键菜单、划选和复制就照常发生。用 <code>stopPropagation()</code> 不够，因为同一节点上的其他监听器还会继续跑。</p><p>另外还有两道补丁：把 <code>document</code>、<code>html</code>、<code>body</code> 上 8 个内联处理器属性（<code>oncontextmenu</code>、<code>oncopy</code>、<code>oncut</code>、<code>onkeydown</code>、<code>onkeyup</code>、<code>onmousedown</code>、<code>onmouseup</code>、<code>onselectstart</code>）置成 <code>null</code>；再注入一条 <code>user-select: text !important</code> 样式。SPA 路由变化时监听 <code>hashchange</code> 和 <code>popstate</code>，在回调里补做一次样式注入和 DOM0 清理。</p><p>安装也没什么门槛：仓库根目录就是扩展目录，没有构建步骤。Chrome 打开 <code>chrome://extensions</code>，开启开发者模式，点「加载未打包的扩展程序」选根目录就行；Edge 同理。改完 <code>content.js</code> 在扩展卡片点一次刷新，再刷新目标页面。</p><h2 id="从讨论区到全站"><a href="#从讨论区到全站" class="headerlink" title="从讨论区到全站"></a>从讨论区到全站</h2><p>1.0.0 只在 URL hash 含 <code>#/learn/forum</code> 的讨论区页面生效；1.1.0 把范围扩到 <code>icourse163.org</code> 全站，补上同源 iframe、<code>user-select</code> 放开和路由切换后的清理；1.2.0 只加了图标，功能逻辑没动。</p><p>我实测过的页面有 SPOC 评分标准页 <code>#/learn/score</code>、测验列表 <code>#/learn/testlist</code>、讨论区详情 <code>#/learn/forumdetail</code> 和课件页 <code>#/learn/content</code>（课件页只复测过右键）。视频播放页、进行中的考试&#x2F;答题页、个人中心和其他课程页面没有逐一测；按同一事件机制推断应该生效，但我没验过，不敢替它们打包票。</p><h2 id="权限和边界"><a href="#权限和边界" class="headerlink" title="权限和边界"></a>权限和边界</h2><p>清单里没有申请 <code>permissions</code> 或 <code>host_permissions</code>，只通过 <code>content_scripts.matches</code> 声明注入范围。没有后台脚本，没有 <code>chrome.*</code> API 调用，不联网，不收集或上传任何数据，也不改页面正文。换句话说，它的权限只有「在 icourse163.org 的页面里跑这段脚本」。</p><p>几个明确的限制：</p><ul><li>只覆盖 <code>icourse163.org</code> 及其子域名；页面里嵌的第三方 iframe 不在范围内；</li><li>Firefox、Safari 没验证；Chrome &#x2F; Edge 需要 Chromium 111+；</li><li>如果站点改用 canvas 渲染文字、在 Shadow DOM 里单独绑事件，或者拦的是别的 API，扩展可能失效，得按新机制补；</li><li>页面文字突然变小和扩展无关，多半是 Chrome 的站点缩放变了，按 <code>Ctrl+0</code> 重置就好；</li><li>仓库没有自动化测试，只做了 <code>node --check content.js</code>、manifest JSON 校验和手动验收；页面行为这东西，最后还是得靠真页面点一遍。</li></ul><p>（未打包扩展的 ID 是按本地路径生成的，移动或重命名目录后要重新加载一次；Chrome 启动时如果提示「关闭开发者模式扩展程序」，选保留就行。）</p><p>这东西没什么宏大的设计，就是把几个浏览器事件处理对，外加不碰自己不该碰的东西。能用、可卸载、卸载后刷新页面就恢复原样，我觉得就够了。</p><h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><p>[1] lizhichao. mooc-right-click-unlocker[CP&#x2F;OL]. GitHub, 2026. <a href="https://github.com/coderirse/mooc-right-click-unlocker">https://github.com/coderirse/mooc-right-click-unlocker</a>. MIT.<br>[2] Google. Chrome Extensions: Content scripts[EB&#x2F;OL]. <a href="https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts">https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts</a>.</p><a class="btn-beautify " href="https://github.com/coderirse/mooc-right-click-unlocker" title="查看源码"><i class="fab fa-github"></i><span>查看源码</span></a>]]>
@@ -98,8 +98,8 @@
     </author>
     <category term="项目" scheme="https://caeamer.com/categories/%E9%A1%B9%E7%9B%AE/"/>
     <category term="浏览器扩展" scheme="https://caeamer.com/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95/"/>
-    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="Chrome" scheme="https://caeamer.com/tags/Chrome/"/>
+    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="隐私" scheme="https://caeamer.com/tags/%E9%9A%90%E7%A7%81/"/>
     <category term="GIF" scheme="https://caeamer.com/tags/GIF/"/>
     <content>
@@ -117,9 +117,9 @@
       <name>lizhichao</name>
     </author>
     <category term="项目" scheme="https://caeamer.com/categories/%E9%A1%B9%E7%9B%AE/"/>
-    <category term="AI" scheme="https://caeamer.com/tags/AI/"/>
     <category term="翻译" scheme="https://caeamer.com/tags/%E7%BF%BB%E8%AF%91/"/>
     <category term="浏览器扩展" scheme="https://caeamer.com/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95/"/>
+    <category term="AI" scheme="https://caeamer.com/tags/AI/"/>
     <category term="Chrome" scheme="https://caeamer.com/tags/Chrome/"/>
     <category term="Manifest V3" scheme="https://caeamer.com/tags/Manifest-V3/"/>
     <content>
@@ -236,8 +236,8 @@
     </author>
     <category term="项目" scheme="https://caeamer.com/categories/%E9%A1%B9%E7%9B%AE/"/>
     <category term="开源" scheme="https://caeamer.com/tags/%E5%BC%80%E6%BA%90/"/>
-    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="Leaflet" scheme="https://caeamer.com/tags/Leaflet/"/>
+    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="Vite" scheme="https://caeamer.com/tags/Vite/"/>
     <category term="地图" scheme="https://caeamer.com/tags/%E5%9C%B0%E5%9B%BE/"/>
     <content>
@@ -356,9 +356,9 @@
       <name>lizhichao</name>
     </author>
     <category term="项目" scheme="https://caeamer.com/categories/%E9%A1%B9%E7%9B%AE/"/>
+    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="微信小程序" scheme="https://caeamer.com/tags/%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F/"/>
     <category term="云开发" scheme="https://caeamer.com/tags/%E4%BA%91%E5%BC%80%E5%8F%91/"/>
-    <category term="JavaScript" scheme="https://caeamer.com/tags/JavaScript/"/>
     <category term="社区" scheme="https://caeamer.com/tags/%E7%A4%BE%E5%8C%BA/"/>
     <category term="全栈" scheme="https://caeamer.com/tags/%E5%85%A8%E6%A0%88/"/>
     <content>

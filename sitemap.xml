@@ -11,15 +11,6 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/2027/01/01/knight-errant/</loc>
-    
-    <lastmod>2026-12-31</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://caeamer.com/2027/01/01/dsh-app/</loc>
     
     <lastmod>2026-12-31</lastmod>
@@ -30,6 +21,15 @@
   
   <url>
     <loc>https://caeamer.com/2027/01/01/bilibili-ad-block/</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/2027/01/01/knight-errant/</loc>
     
     <lastmod>2026-12-31</lastmod>
     
@@ -101,7 +101,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/en/2027/01/01/mooc-right-click-unlocker/</loc>
+    <loc>https://caeamer.com/en/2027/01/01/lingua-ai/</loc>
     
     <lastmod>2026-12-31</lastmod>
     
@@ -110,7 +110,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/en/2027/01/01/lingua-ai/</loc>
+    <loc>https://caeamer.com/en/2027/01/01/mooc-right-click-unlocker/</loc>
     
     <lastmod>2026-12-31</lastmod>
     
@@ -218,15 +218,6 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/2026/07/12/Sourcehub-%E6%95%B0%E5%AD%97%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/</loc>
-    
-    <lastmod>2026-10-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://caeamer.com/2026/06/13/Academic-Research-Skills-%E5%AD%A6%E6%9C%AF%E7%A0%94%E7%A9%B6%E7%AE%A1%E7%BA%BF/</loc>
     
     <lastmod>2026-10-22</lastmod>
@@ -236,7 +227,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/2026/10/23/Zotero-%E5%85%A8%E6%96%87PDF%E7%BF%BB%E8%AF%91%E6%8F%92%E4%BB%B6/</loc>
+    <loc>https://caeamer.com/2026/07/12/Sourcehub-%E6%95%B0%E5%AD%97%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -246,6 +237,15 @@
   
   <url>
     <loc>https://caeamer.com/2026/07/12/awesome-claude-code%E7%94%9F%E6%80%81%E8%B5%84%E6%BA%90%E5%90%88%E9%9B%86/</loc>
+    
+    <lastmod>2026-10-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/2026/10/23/Zotero-%E5%85%A8%E6%96%87PDF%E7%BF%BB%E8%AF%91%E6%8F%92%E4%BB%B6/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -272,7 +272,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/2026/07/12/warp-%E6%99%BA%E8%83%BD%E7%BB%88%E7%AB%AFAI%E7%BC%96%E7%A8%8B%E7%8E%AF%E5%A2%83/</loc>
+    <loc>https://caeamer.com/2026/07/12/tinygrad-%E6%9E%81%E7%AE%80%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -281,7 +281,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/2026/07/12/tinygrad-%E6%9E%81%E7%AE%80%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6/</loc>
+    <loc>https://caeamer.com/2026/07/12/warp-%E6%99%BA%E8%83%BD%E7%BB%88%E7%AB%AFAI%E7%BC%96%E7%A8%8B%E7%8E%AF%E5%A2%83/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -308,7 +308,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/en/2026/08/29/countdown/</loc>
+    <loc>https://caeamer.com/en/2026/07/12/awesome-claude-code/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -326,7 +326,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/en/2026/07/12/awesome-claude-code/</loc>
+    <loc>https://caeamer.com/en/2026/08/29/countdown/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -380,15 +380,6 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/ja/2026/06/13/ai-agents-stock/</loc>
-    
-    <lastmod>2026-10-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://caeamer.com/en/2026/10/23/zotero-fulltext-pdf-translate/</loc>
     
     <lastmod>2026-10-22</lastmod>
@@ -399,6 +390,42 @@
   
   <url>
     <loc>https://caeamer.com/ja/2026/07/12/awesome-claude-code/</loc>
+    
+    <lastmod>2026-10-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/ja/2026/08/29/countdown/</loc>
+    
+    <lastmod>2026-10-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/ja/2026/10/23/reps-offline-quiz/</loc>
+    
+    <lastmod>2026-10-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/ja/2026/07/12/sourcehub/</loc>
+    
+    <lastmod>2026-10-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/ja/2026/06/13/ai-agents-stock/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -425,25 +452,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/ja/2026/08/29/countdown/</loc>
-    
-    <lastmod>2026-10-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/ja/2026/07/12/sourcehub/</loc>
-    
-    <lastmod>2026-10-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/ja/2026/10/23/reps-offline-quiz/</loc>
+    <loc>https://caeamer.com/ja/2026/07/12/warp-terminal/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -453,15 +462,6 @@
   
   <url>
     <loc>https://caeamer.com/ja/2026/07/12/tinygrad/</loc>
-    
-    <lastmod>2026-10-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/ja/2026/07/12/warp-terminal/</loc>
     
     <lastmod>2026-10-22</lastmod>
     
@@ -596,7 +596,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/ja/2026/08/29/base-conversion/</loc>
+    <loc>https://caeamer.com/en/2026/08/29/base-conversion/</loc>
     
     <lastmod>2026-08-28</lastmod>
     
@@ -605,7 +605,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/en/2026/08/29/base-conversion/</loc>
+    <loc>https://caeamer.com/ja/2026/08/29/base-conversion/</loc>
     
     <lastmod>2026-08-28</lastmod>
     
@@ -749,7 +749,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/ja/projects/</loc>
+    <loc>https://caeamer.com/en/projects/</loc>
     
     <lastmod>2023-12-31</lastmod>
     
@@ -758,7 +758,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/en/projects/</loc>
+    <loc>https://caeamer.com/ja/projects/</loc>
     
     <lastmod>2023-12-31</lastmod>
     
@@ -794,7 +794,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/categories/</loc>
+    <loc>https://caeamer.com/about/</loc>
     
     <lastmod>2023-12-31</lastmod>
     
@@ -803,7 +803,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/about/</loc>
+    <loc>https://caeamer.com/categories/</loc>
     
     <lastmod>2023-12-31</lastmod>
     
@@ -925,27 +925,6 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/%E7%94%B5%E5%95%86/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E5%AE%89%E5%85%A8/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/MVVM/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://caeamer.com/tags/%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -974,28 +953,28 @@
   </url>
   
   <url>
+    <loc>https://caeamer.com/tags/%E7%94%B5%E5%95%86/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E5%AE%89%E5%85%A8/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/MVVM/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://caeamer.com/tags/%E6%95%B0%E5%AD%A6/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/AI/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/API/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E7%9B%91%E6%8E%A7/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1010,6 +989,20 @@
   
   <url>
     <loc>https://caeamer.com/tags/%E6%95%99%E8%82%B2/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Awesome-List/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E8%B5%84%E6%BA%90/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1044,14 +1037,91 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/Awesome-List/</loc>
+    <loc>https://caeamer.com/tags/%E8%AF%BE%E8%A1%A8/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/%E8%B5%84%E6%BA%90/</loc>
+    <loc>https://caeamer.com/tags/DeepSeek-Harness/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Tailscale/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Node-js/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Bilibili/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Tauri/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Rust/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/AI/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/ML-Kit/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1107,77 +1177,14 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/%E8%AF%BE%E8%A1%A8/</loc>
+    <loc>https://caeamer.com/tags/Chrome/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/Tauri/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/Rust/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/DeepSeek-Harness/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/Tailscale/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%A9%E5%B1%95/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/Node-js/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/Bilibili/</loc>
+    <loc>https://caeamer.com/tags/Manifest-V3/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1212,7 +1219,63 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/ML-Kit/</loc>
+    <loc>https://caeamer.com/tags/Windows/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/tinygrad/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Leaflet/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/JavaScript/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/Vite/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E5%9C%B0%E5%9B%BE/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/API/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/%E7%9B%91%E6%8E%A7/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1233,13 +1296,6 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/JavaScript/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://caeamer.com/tags/%E7%A4%BE%E5%8C%BA/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1254,56 +1310,7 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/Windows/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/Chrome/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/Manifest-V3/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://caeamer.com/tags/%E9%9A%90%E7%A7%81/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/Warp/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E7%BB%88%E7%AB%AF/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/tinygrad/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1331,28 +1338,14 @@
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/Leaflet/</loc>
+    <loc>https://caeamer.com/tags/Warp/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://caeamer.com/tags/Vite/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/%E5%9C%B0%E5%9B%BE/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://caeamer.com/tags/GIF/</loc>
+    <loc>https://caeamer.com/tags/%E7%BB%88%E7%AB%AF/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1360,6 +1353,13 @@
   
   <url>
     <loc>https://caeamer.com/tags/%E4%B8%AA%E4%BA%BA/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://caeamer.com/tags/GIF/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
